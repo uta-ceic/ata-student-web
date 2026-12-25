@@ -12,3 +12,5 @@
 .tag svg { width: .9rem; height: .9rem }
 .class .primary { grid-column: 1 / -1; margin-top: .75rem }
 .class.past { box-shadow: none; background: transparent; border: 1px solid var(--line) }
+.card .caution { display: flex; gap: .4rem; margin-top: .6rem; font-size: .875rem; color: var(--orange) }
+.caution svg { width: 1.1rem; height: 1.1rem; margin-top: .1rem }
