@@ -1,0 +1,50 @@
+import { useEffect, useMemo, useState } from 'react'
+import { Home } from '../features/home/Home'
+import { Welcome } from '../features/welcome/Welcome'
+import { Bear } from '../shared/components/Bear'
+import { useNow } from '../shared/useNow'
+import { useStore } from '../shared/useStore'
+import { myClasses, upcoming } from '../timetable/schedule'
+import type { Timetable } from '../timetable/types'
+import { useView } from './navigation'
+import type { ScreenProps } from './screen'
+import { TabBar } from './TabBar'
+
+export function App() {
+  const [data, setData] = useState<Timetable | null>(null)
+  const [failed, setFailed] = useState(false)
+  const [view, go] = useView()
+  const { profile, settings, setProfile, update } = useStore()
+  const now = useNow()
+
+  const load = () => {
+    setFailed(false)
+    fetch('./data/timetable.json')
+      .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json() })
+      .then(setData, () => setFailed(true))
+  }
+  useEffect(load, [])
+  useEffect(() => {
+    if (settings.theme === 'system') delete document.documentElement.dataset.appTheme
+    else document.documentElement.dataset.appTheme = settings.theme
+  }, [settings.theme])
+
+  // A programme or group can disappear when a new term's timetable goes live
+  const valid = data && profile && data.programmes.find((p) => p.id === profile.programme)?.semesters.find((s) => s.id === profile.semester)?.groups.includes(profile.group)
+  const next = useMemo(() => (data && valid && profile ? upcoming(data, myClasses(data, profile), now, 60) : []), [data, profile, valid, now])
+
+  if (failed) return <main className="center"><h1>The timetable did not load</h1><p>Check your connection, then try again.</p><button className="primary" onClick={load}>Try again</button></main>
+  if (!data) return <main className="center" aria-busy="true"><Bear /><p>Loading timetable…</p></main>
+  if (!profile || !valid) return <Welcome data={data} saved={profile} onDone={(p) => { setProfile(p); go('home') }} />
+
+  const props: ScreenProps = { data, profile, settings, update, now, next, go, openMomo: () => {} }
+  return (
+    <div className="shell">
+      <TabBar view={view} />
+      <main className={`screen ${view}`}>
+        {data.sample && <p className="sample">Sample timetable, not real classes.</p>}
+        {view === 'home' && <Home {...props} />}
+      </main>
+    </div>
+  )
+}

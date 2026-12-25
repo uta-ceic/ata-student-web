@@ -1,5 +1,6 @@
 /* Order matters: shared rules first, then one file per feature */
 @import '../shared/styles/base.css';
+@import './tabbar.css';
 @import '../shared/styles/pieces.css';
 @import '../shared/styles/next.css';
 @import '../shared/styles/class-card.css';

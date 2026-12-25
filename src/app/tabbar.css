@@ -1,0 +1,15 @@
+/* Shell: tab bar on phones, sidebar on wide screens */
+.screen { padding: calc(1.25rem + env(safe-area-inset-top)) 1.25rem calc(7.5rem + env(safe-area-inset-bottom)); max-width: 1240px; margin: 0 auto }
+.tabs { position: fixed; z-index: 5; inset: auto .75rem calc(.75rem + env(safe-area-inset-bottom)); display: flex; background: light-dark(rgb(255 255 255 / .92), rgb(28 36 66 / .94)); backdrop-filter: blur(16px); border: 1px solid var(--line); border-radius: 28px; padding: .3rem; box-shadow: 0 10px 30px rgb(12 20 60 / .18) }
+.tabs a { flex: 1; display: grid; justify-items: center; align-content: center; gap: .15rem; min-height: 54px; border-radius: 23px; font-size: .75rem; font-weight: 600 }
+.tabs a[aria-current] { color: var(--blue); background: var(--soft) }
+.tabs .brand, .tabs .ask { display: none }
+@media (min-width: 900px) {
+  .shell { display: grid; grid-template-columns: 232px minmax(0, 1fr) }
+  .tabs { position: sticky; inset: 0 auto auto; height: 100dvh; flex-direction: column; gap: .25rem; border-radius: 0; border-width: 0 1px 0 0; box-shadow: none; padding: 1.5rem .875rem; background: var(--card); backdrop-filter: none }
+  .tabs a, .tabs .ask { flex: none; display: flex; justify-content: flex-start; align-items: center; gap: .75rem; min-height: 46px; padding: 0 .875rem; border-radius: 12px; font-size: 1rem }
+  .tabs .brand { display: flex; align-items: center; gap: .6rem; padding: 0 .75rem 1.25rem; font-size: 1.125rem; letter-spacing: -.02em }
+  .brand .bear { color: #ff5a00 }
+  .tabs .ask { margin-top: auto; font-weight: 600; background: var(--soft) }
+  .screen { width: 100%; padding: 2.25rem 2.5rem 3rem }
+}
