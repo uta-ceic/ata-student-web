@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Home } from '../features/home/Home'
 import { Momo } from '../features/momo/Momo'
+import { ProfileScreen } from '../features/profile/Profile'
 import { Reminders } from '../features/reminders/Reminders'
 import { useAlerts } from '../features/reminders/useAlerts'
 import { Schedule } from '../features/schedule/Schedule'
@@ -20,7 +21,7 @@ export function App() {
   const [failed, setFailed] = useState(false)
   const [momo, setMomo] = useState(false)
   const [view, go] = useView()
-  const { profile, settings, setProfile, update } = useStore()
+  const { profile, settings, setProfile, update, reset } = useStore()
   const now = useNow()
 
   const load = () => {
@@ -54,6 +55,7 @@ export function App() {
         {view === 'schedule' && <Schedule {...props} />}
         {view === 'transport' && <Transport {...props} />}
         {view === 'reminders' && <Reminders {...props} />}
+        {view === 'profile' && <ProfileScreen {...props} setProfile={setProfile} reset={reset} />}
       </main>
       <Momo {...props} open={momo} close={() => setMomo(false)} />
     </div>
