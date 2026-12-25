@@ -1,0 +1,17 @@
+/* Momo */
+.momo { border: 0; padding: 0; background: var(--card); color: var(--ink); width: min(100%, 440px); max-width: none; height: min(640px, 88dvh); max-height: none; border-radius: 26px 26px 0 0; margin: auto auto 0 }
+.momo[open] { display: flex; flex-direction: column }
+.momo::backdrop { background: rgb(8 12 30 / .5) }
+@media (min-width: 900px) { .momo { border-radius: 26px; margin: auto 1.5rem 1.5rem auto } }
+.momo header { display: flex; align-items: center; gap: .75rem; padding: 1rem 1.25rem; border-bottom: 1px solid var(--line) }
+.momo header .bear { color: #ff5a00 }
+.momo header p { font-size: .875rem; color: var(--muted) }
+.momo header button { margin-left: auto; width: 44px; height: 44px; display: grid; place-items: center }
+.log { flex: 1; overflow-y: auto; padding: 1.25rem; display: flex; flex-direction: column; gap: .6rem }
+.bubble { background: var(--soft); border-radius: 18px 18px 18px 6px; padding: .65rem 1rem; max-width: 88%; white-space: pre-line; align-self: start }
+.bubble.me { background: var(--fill); color: #fff; align-self: end; border-radius: 18px 18px 6px 18px }
+.suggest { display: flex; gap: .5rem; overflow-x: auto; padding: 0 1.25rem .75rem; flex: none }
+.suggest button { flex: none; background: var(--soft); color: var(--blue); font-weight: 600; font-size: .9rem; min-height: 40px; padding: 0 .9rem; border-radius: 20px }
+.momo form { display: flex; gap: .5rem; padding: .75rem 1.25rem calc(1rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--line) }
+.momo input { flex: 1; min-height: 46px; border: 0; border-radius: 23px; background: var(--soft); padding: 0 1.1rem }
+.momo form button { width: 46px; height: 46px; border-radius: 50%; background: var(--fill); color: #fff; display: grid; place-items: center }

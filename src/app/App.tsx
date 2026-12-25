@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Home } from '../features/home/Home'
+import { Momo } from '../features/momo/Momo'
 import { Reminders } from '../features/reminders/Reminders'
 import { useAlerts } from '../features/reminders/useAlerts'
 import { Schedule } from '../features/schedule/Schedule'
@@ -17,6 +18,7 @@ import { TabBar } from './TabBar'
 export function App() {
   const [data, setData] = useState<Timetable | null>(null)
   const [failed, setFailed] = useState(false)
+  const [momo, setMomo] = useState(false)
   const [view, go] = useView()
   const { profile, settings, setProfile, update } = useStore()
   const now = useNow()
@@ -42,10 +44,10 @@ export function App() {
   if (!data) return <main className="center" aria-busy="true"><Bear /><p>Loading timetable…</p></main>
   if (!profile || !valid) return <Welcome data={data} saved={profile} onDone={(p) => { setProfile(p); go('home') }} />
 
-  const props: ScreenProps = { data, profile, settings, update, now, next, go, openMomo: () => {} }
+  const props: ScreenProps = { data, profile, settings, update, now, next, go, openMomo: () => setMomo(true) }
   return (
     <div className="shell">
-      <TabBar view={view} />
+      <TabBar view={view} onAsk={() => setMomo(true)} />
       <main className={`screen ${view}`}>
         {data.sample && <p className="sample">Sample timetable, not real classes.</p>}
         {view === 'home' && <Home {...props} />}
@@ -53,6 +55,7 @@ export function App() {
         {view === 'transport' && <Transport {...props} />}
         {view === 'reminders' && <Reminders {...props} />}
       </main>
+      <Momo {...props} open={momo} close={() => setMomo(false)} />
     </div>
   )
 }

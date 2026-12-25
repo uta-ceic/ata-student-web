@@ -1,4 +1,4 @@
-import { Bell, CalendarDays, House, TrainFront } from 'lucide-react'
+import { Bell, CalendarDays, House, MessageCircle, TrainFront } from 'lucide-react'
 import { Bear } from '../shared/components/Bear'
 import type { View } from './navigation'
 
@@ -10,13 +10,14 @@ const TABS: { id: View; label: string; Icon: typeof House }[] = [
 ]
 
 /** A tab bar on phones, a sidebar on wide screens */
-export function TabBar({ view }: { view: View }) {
+export function TabBar({ view, onAsk }: { view: View; onAsk: () => void }) {
   return (
     <nav className="tabs" aria-label="Main">
       <div className="brand"><Bear /><strong>ATA Student</strong></div>
       {TABS.map(({ id, label, Icon }) => (
         <a key={id} href={`#${id}`} aria-current={view === id ? 'page' : undefined}><Icon aria-hidden="true" /><span>{label}</span></a>
       ))}
+      <button className="ask" onClick={onAsk}><MessageCircle aria-hidden="true" /><span>Ask Momo</span></button>
     </nav>
   )
 }
