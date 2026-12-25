@@ -41,10 +41,10 @@ Every push to `main` goes live on its own. The workflow also looks for a new tim
 A student number finds the student's groups and Zoom links. Both lists stay out of this public repository, in a Cloudflare KV namespace. The importer in `ata-timetable` writes the file, and the owner of the Cloudflare account uploads it:
 
 ```sh
-npx wrangler kv key put private --path private.json --namespace-id <id> --remote
+npx wrangler kv key put private --path private.json --binding PRIVATE --remote
 ```
 
-Without it the site still works, and students choose their groups by hand. To try it on your computer, use `--binding PRIVATE --local` instead of the namespace.
+Without it the site still works, and students choose their groups by hand. To try it on your computer, use `--local` instead of `--remote`.
 
 What the server gives out:
 
