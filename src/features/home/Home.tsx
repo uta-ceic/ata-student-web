@@ -5,13 +5,12 @@ import { ClassCard } from '../../shared/components/ClassCard'
 import { Head } from '../../shared/components/Head'
 import { JoinZoom } from '../../shared/components/JoinZoom'
 import { Place } from '../../shared/components/Place'
-import { TYPE } from '../../timetable/labels'
+import { studies, TYPE } from '../../timetable/labels'
 
 export function Home({ data, profile, settings, now, next, openMomo }: ScreenProps) {
   const h = now.getHours()
   const hello = h < 5 ? 'Good night' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'
-  const programme = data.programmes.find((p) => p.id === profile.programme)!
-  const today = sessionsOn(data, myClasses(data, profile), now)
+  const today = sessionsOn(myClasses(data, profile), now)
   const first = next[0]
   const live = first && first.start <= now
   const pause = breakOn(data, now)
@@ -20,8 +19,8 @@ export function Home({ data, profile, settings, now, next, openMomo }: ScreenPro
 
   return (
     <>
-      <Head over={now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })} title={`${hello}, ${profile.firstName}`}>
-        {programme.name}, {programme.semesters.find((s) => s.id === profile.semester)?.year}
+      <Head over={now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })} title={profile.firstName ? `${hello}, ${profile.firstName}` : hello}>
+        {studies(data, profile.groups)}
       </Head>
       <div className="columns">
         <div className="stack">

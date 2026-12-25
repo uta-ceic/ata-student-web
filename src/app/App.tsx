@@ -9,8 +9,9 @@ import { Transport } from '../features/transport/Transport'
 import { Welcome } from '../features/welcome/Welcome'
 import { Bear } from '../shared/components/Bear'
 import { useNow } from '../shared/useNow'
+import { findStudent } from '../shared/student'
 import { useStore } from '../shared/useStore'
-import { myClasses, upcoming } from '../timetable/schedule'
+import { isoDate, myClasses, upcoming } from '../timetable/schedule'
 import type { Timetable } from '../timetable/types'
 import { useView } from './navigation'
 import type { ScreenProps } from './screen'
@@ -32,13 +33,18 @@ export function App() {
   }
   useEffect(load, [])
   useEffect(() => {
+    // Groups and Zoom links can change during the term, so look once a day. Offline, the saved ones stay
+    const today = isoDate(new Date())
+    if (profile?.studentId && profile.checked !== today) findStudent(profile.studentId).then((found) => setProfile({ ...profile, ...found, checked: today }), () => {})
+  }, [])
+  useEffect(() => {
     if (settings.theme === 'system') delete document.documentElement.dataset.appTheme
     else document.documentElement.dataset.appTheme = settings.theme
   }, [settings.theme])
 
-  // A programme or group can disappear when a new term's timetable goes live
-  const valid = data && profile && data.programmes.find((p) => p.id === profile.programme)?.semesters.find((s) => s.id === profile.semester)?.groups.includes(profile.group)
-  const next = useMemo(() => (data && valid && profile ? upcoming(data, myClasses(data, profile), now, 60) : []), [data, profile, valid, now])
+  // A semester can disappear when a new term's timetable goes live
+  const valid = data && profile && data.semesters.some((s) => profile.groups.includes(s.id))
+  const next = useMemo(() => (data && valid && profile ? upcoming(myClasses(data, profile), now, 60) : []), [data, profile, valid, now])
   useAlerts(next, settings, now)
 
   if (failed) return <main className="center"><h1>The timetable did not load</h1><p>Check your connection, then try again.</p><button className="primary" onClick={load}>Try again</button></main>
@@ -50,7 +56,6 @@ export function App() {
     <div className="shell">
       <TabBar view={view} onAsk={() => setMomo(true)} />
       <main className={`screen ${view}`}>
-        {data.sample && <p className="sample">Sample timetable, not real classes.</p>}
         {view === 'home' && <Home {...props} />}
         {view === 'schedule' && <Schedule {...props} />}
         {view === 'transport' && <Transport {...props} />}

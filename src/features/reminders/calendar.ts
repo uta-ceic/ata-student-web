@@ -1,6 +1,6 @@
-import { addDays, campusOf, isoDate, myClasses, parseDate, sessionsOn } from '../../timetable/schedule'
+import { allSessions, campusOf, isoDate, myClasses } from '../../timetable/schedule'
 import type { Profile, Settings } from '../../shared/profile'
-import type { Session, Timetable } from '../../timetable/types'
+import type { Timetable } from '../../timetable/types'
 
 const esc = (s: string) => s.replace(/[\\;,]/g, (c) => `\\${c}`).replace(/\n/g, '\\n')
 const stamp = (d: Date) => `${isoDate(d).replaceAll('-', '')}T${String(d.getHours()).padStart(2, '0')}${String(d.getMinutes()).padStart(2, '0')}00`
@@ -43,14 +43,11 @@ END:VTIMEZONE`.split('\n')
 
 /** The whole term as a calendar file, with an alarm on every class */
 export function buildCalendar(data: Timetable, profile: Profile, settings: Settings, now = new Date()): string {
-  const classes = myClasses(data, profile)
-  const sessions: Session[] = []
-  const last = parseDate(data.term.end)
-  for (let d = parseDate(data.term.start); d <= last; d = addDays(d, 1)) sessions.push(...sessionsOn(data, classes, d))
   const created = now.toISOString().replace(/[-:]|\.\d+/g, '')
 
-  const events = sessions.flatMap(({ item, start, end }) => {
+  const events = allSessions(myClasses(data, profile)).flatMap(({ item, start, end }) => {
     const campus = campusOf(data, item)
+    const about = [item.teacher, item.zoom?.url, item.zoom?.code && `Passcode: ${item.zoom.code}`, item.note].filter(Boolean).join('\n')
     return [
       'BEGIN:VEVENT',
       `UID:${item.id}-${isoDate(start)}@ata-student`,
@@ -59,8 +56,8 @@ export function buildCalendar(data: Timetable, profile: Profile, settings: Setti
       `DTEND;TZID=Europe/Warsaw:${stamp(end)}`,
       `SUMMARY:${esc(`${item.title} (${item.type})`)}`,
       `LOCATION:${esc(item.mode === 'online' ? 'Zoom' : [item.room, campus?.address].filter(Boolean).join(', '))}`,
-      ...(item.teacher ? [`DESCRIPTION:${esc(item.teacher)}`] : []),
-      ...(item.zoom ? [`URL:${item.zoom}`] : []),
+      ...(about ? [`DESCRIPTION:${esc(about)}`] : []),
+      ...(item.zoom ? [`URL:${item.zoom.url}`] : []),
       'BEGIN:VALARM',
       'ACTION:DISPLAY',
       `DESCRIPTION:${esc(item.title)}`,

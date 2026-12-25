@@ -2,7 +2,10 @@ import { addDays, campusOf, countdown, leaveAt, myClasses, relativeDay, sameDay,
 import type { Profile, Settings } from '../../shared/profile'
 import type { Session, Timetable } from '../../timetable/types'
 
-export const SUGGESTIONS = ['What is my next class?', 'What do I have tomorrow?', 'When should I leave?', 'Who teaches Databases?']
+export function suggestions(data: Timetable, profile: Profile): string[] {
+  const lab = myClasses(data, profile).find((c) => c.type !== 'lecture')
+  return ['What is my next class?', 'What do I have tomorrow?', 'When should I leave?', ...(lab ? [`Who teaches ${lab.title}?`] : [])]
+}
 
 const DAYS = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday']
 const STOP = new Set(['what', 'when', 'where', 'which', 'does', 'teaches', 'teacher', 'lecturer', 'room', 'class', 'classes', 'have', 'with', 'about', 'and', 'the', 'who', 'is', 'my'])
@@ -14,12 +17,12 @@ const STOP = new Set(['what', 'when', 'where', 'which', 'does', 'teaches', 'teac
 export function ask(question: string, data: Timetable, profile: Profile, settings: Settings, now = new Date()): string {
   const q = question.toLowerCase()
   const classes = myClasses(data, profile)
-  const [next] = upcoming(data, classes, now)
+  const [next] = upcoming(classes, now)
   const place = (s: Session) => (s.item.mode === 'online' ? 'on Zoom' : `in ${s.item.room}, ${campusOf(data, s.item)?.name ?? 'campus'}`)
   const line = (s: Session) => `${time(s.start)}–${time(s.end)}  ${s.item.title}, ${place(s)}`
 
   const describeDay = (date: Date) => {
-    const list = sessionsOn(data, classes, date)
+    const list = sessionsOn(classes, date)
     const name = relativeDay(date, now)
     if (list.length) return `${name}:\n${list.map(line).join('\n')}`
     const pause = breakOn(data, date)
@@ -27,7 +30,7 @@ export function ask(question: string, data: Timetable, profile: Profile, setting
   }
 
   if (/leave|commute|travel|trip/.test(q)) {
-    const session = upcoming(data, classes, now, 40).find((s) => s.item.mode === 'campus')
+    const session = upcoming(classes, now, 40).find((s) => s.item.mode === 'campus')
     if (!session) return 'You have no more classes on campus this term.'
     if (!settings.tripMinutes) return `Your next class on campus is ${session.item.title}, ${relativeDay(session.start, now).toLowerCase()} at ${time(session.start)}. Set your trip time in Transport and I can tell you when to leave.`
     return `Leave at ${time(leaveAt(session.start, settings.tripMinutes))} (${relativeDay(session.start, now)}) for ${session.item.title}, ${place(session)}. That counts ${settings.tripMinutes} minutes of travel and 10 to find the room.`
@@ -44,9 +47,12 @@ export function ask(question: string, data: Timetable, profile: Profile, setting
   const words = q.match(/[\p{L}]{2,}/gu)?.filter((w) => !STOP.has(w)) ?? []
   const subject = classes.filter((c) => words.some((w) => w.length > 3 && `${c.title} ${c.teacher ?? ''}`.toLowerCase().includes(w)))
   if (subject.length) {
-    return subject
-      .map((c) => `${c.title} (${c.type}): ${c.teacher ?? 'teacher not listed'}. ${DAYS[c.day - 1][0].toUpperCase()}${DAYS[c.day - 1].slice(1)} ${c.start}–${c.end}, ${c.mode === 'online' ? 'Zoom' : c.room}.`)
-      .join('\n')
+    const kinds = Map.groupBy(subject, (c) => `${c.title} (${c.type})`)
+    return [...kinds].map(([name, items]) => {
+      const teachers = [...new Set(items.map((c) => c.teacher).filter(Boolean))].join(', ') || 'teacher not listed'
+      const [soon] = upcoming(items, now)
+      return `${name}: ${teachers}. ${soon ? `Next: ${relativeDay(soon.start, now)} at ${time(soon.start)}, ${place(soon)}.` : 'No more classes this term.'}`
+    }).join('\n')
   }
   if (/next|now|zoom|soon/.test(q)) {
     if (!next) return 'No more classes this term.'
@@ -55,5 +61,5 @@ export function ask(question: string, data: Timetable, profile: Profile, setting
   }
   if (/address|campus|where|rejtana|olszewska/.test(q)) return data.campuses.map((c) => `Rooms starting with ${c.prefix}: ${c.address}`).join('\n')
   if (/break|holiday|free/.test(q)) return data.breaks.map((b) => `${b.name}: ${b.from}${b.to === b.from ? '' : ` to ${b.to}`}`).join('\n')
-  return 'I only know your timetable, your teachers and the two campuses. Try “What do I have on Monday?” or “Who teaches Databases?”'
+  return 'I only know your timetable, your teachers and the two campuses. Try “What do I have on Monday?” or type the name of a subject.'
 }

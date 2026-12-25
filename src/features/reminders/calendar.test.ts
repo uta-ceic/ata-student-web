@@ -7,6 +7,7 @@ test('calendar file', () => {
   expect(ics.match(/BEGIN:VEVENT/g)?.length).toBe(ics.match(/END:VALARM/g)?.length)
   expect(ics).toContain('DTSTART;TZID=Europe/Warsaw:20261005T095000')
   expect(ics).toContain('TRIGGER:-PT20M')
-  expect(ics).not.toContain('20261228T')
+  expect(ics.match(/BEGIN:VEVENT/g)?.length).toBe(5)
+  expect(ics).toContain('Passcode: 42')
   expect(ics.split('\r\n').every((l) => new TextEncoder().encode(l).length <= 75)).toBe(true)
 })
