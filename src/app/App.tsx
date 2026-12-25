@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Home } from '../features/home/Home'
+import { Reminders } from '../features/reminders/Reminders'
+import { useAlerts } from '../features/reminders/useAlerts'
 import { Schedule } from '../features/schedule/Schedule'
 import { Transport } from '../features/transport/Transport'
 import { Welcome } from '../features/welcome/Welcome'
@@ -34,6 +36,7 @@ export function App() {
   // A programme or group can disappear when a new term's timetable goes live
   const valid = data && profile && data.programmes.find((p) => p.id === profile.programme)?.semesters.find((s) => s.id === profile.semester)?.groups.includes(profile.group)
   const next = useMemo(() => (data && valid && profile ? upcoming(data, myClasses(data, profile), now, 60) : []), [data, profile, valid, now])
+  useAlerts(next, settings, now)
 
   if (failed) return <main className="center"><h1>The timetable did not load</h1><p>Check your connection, then try again.</p><button className="primary" onClick={load}>Try again</button></main>
   if (!data) return <main className="center" aria-busy="true"><Bear /><p>Loading timetable…</p></main>
@@ -48,6 +51,7 @@ export function App() {
         {view === 'home' && <Home {...props} />}
         {view === 'schedule' && <Schedule {...props} />}
         {view === 'transport' && <Transport {...props} />}
+        {view === 'reminders' && <Reminders {...props} />}
       </main>
     </div>
   )
