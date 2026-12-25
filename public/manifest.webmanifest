@@ -1,0 +1,9 @@
+{
+  "name": "ATA Student",
+  "short_name": "ATA Student",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#eef1fd",
+  "theme_color": "#3b5beb",
+  "icons": [{ "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
