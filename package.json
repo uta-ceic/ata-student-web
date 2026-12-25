@@ -1,12 +1,12 @@
 {
   "name": "ata-student-web",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview",
+    "preview": "npm run build && wrangler dev",
     "test": "vitest run",
     "sync-data": "node scripts/sync-data.mjs",
     "deploy": "npm run sync-data && npm test && npm run build && wrangler deploy"
