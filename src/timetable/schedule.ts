@@ -1,4 +1,4 @@
-import type { Break, Campus, ClassItem, GroupChoice, Session, Timetable } from './types'
+import type { Break, Campus, ClassItem, Membership, Session, Timetable } from './types'
 
 export const DAY = 86_400_000
 
@@ -22,10 +22,10 @@ function at(date: Date, time: string): Date {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate(), h, m)
 }
 
-export function myClasses(data: Timetable, p: GroupChoice): ClassItem[] {
-  return data.classes.filter(
-    (c) => c.programmes.includes(p.programme) && c.semester === p.semester && (c.group === null || c.group === p.group),
-  )
+export function myClasses(data: Timetable, me: Membership): ClassItem[] {
+  return data.classes
+    .filter((c) => c.groups.some((g) => me.groups.includes(g)))
+    .map((c) => (me.meetings[c.id] ? { ...c, zoom: me.meetings[c.id] } : c))
 }
 
 export function breakOn(data: Timetable, date: Date): Break | undefined {
@@ -33,28 +33,22 @@ export function breakOn(data: Timetable, date: Date): Break | undefined {
   return data.breaks.find((b) => iso >= b.from && iso <= b.to)
 }
 
-export function sessionsOn(data: Timetable, classes: ClassItem[], date: Date): Session[] {
+const session = (item: ClassItem, date: Date): Session => ({ item, start: at(date, item.start), end: at(date, item.end) })
+const byStart = (a: Session, b: Session) => +a.start - +b.start || +a.end - +b.end
+
+export function sessionsOn(classes: ClassItem[], date: Date): Session[] {
   const iso = isoDate(date)
-  const { start, end, firstHalfEnds } = data.term
-  if (iso < start || iso > end || breakOn(data, date)) return []
-  const half = iso <= firstHalfEnds ? 'first' : 'second'
-  return classes
-    .filter((c) => c.day === weekday(date) && (c.span === 'whole' || c.span === half))
-    .map((item) => ({ item, start: at(date, item.start), end: at(date, item.end) }))
-    .sort((a, b) => +a.start - +b.start)
+  return classes.filter((c) => c.dates.includes(iso)).map((c) => session(c, date)).sort(byStart)
+}
+
+/** Every session of the term, in order */
+export function allSessions(classes: ClassItem[]): Session[] {
+  return classes.flatMap((c) => c.dates.map((d) => session(c, parseDate(d)))).sort(byStart)
 }
 
 /** Sessions that have not ended yet, soonest first */
-export function upcoming(data: Timetable, classes: ClassItem[], now: Date, limit = 1): Session[] {
-  const found: Session[] = []
-  const last = parseDate(data.term.end)
-  const first = parseDate(data.term.start)
-  let day = addDays(now, 0)
-  if (day < first) day = first
-  for (; day <= last && found.length < limit; day = addDays(day, 1)) {
-    found.push(...sessionsOn(data, classes, day).filter((s) => s.end > now))
-  }
-  return found.slice(0, limit)
+export function upcoming(classes: ClassItem[], now: Date, limit = 1): Session[] {
+  return allSessions(classes).filter((s) => s.end > now).slice(0, limit)
 }
 
 export function campusOf(data: Timetable, item: ClassItem): Campus | undefined {

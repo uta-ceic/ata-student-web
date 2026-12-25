@@ -1,22 +1,71 @@
 {
-  "sample": true,
-  "updated": "2026-12-25",
+  "version": 2,
   "term": {
     "label": "Winter 2026/2027",
     "start": "2026-10-05",
-    "firstHalfEnds": "2026-11-29",
-    "end": "2027-01-31"
+    "end": "2027-01-29",
+    "halves": {
+      "first": {
+        "1": [
+          "2026-10-05",
+          "2026-11-23"
+        ],
+        "2": [
+          "2026-10-06",
+          "2026-11-24"
+        ],
+        "3": [
+          "2026-10-07",
+          "2026-11-25"
+        ],
+        "4": [
+          "2026-10-08",
+          "2026-11-19"
+        ],
+        "5": [
+          "2026-10-09",
+          "2026-11-20"
+        ]
+      },
+      "second": {
+        "1": [
+          "2026-11-30",
+          "2027-01-25"
+        ],
+        "2": [
+          "2026-12-01",
+          "2027-01-26"
+        ],
+        "3": [
+          "2026-12-02",
+          "2027-01-27"
+        ],
+        "4": [
+          "2026-11-26",
+          "2027-01-28"
+        ],
+        "5": [
+          "2026-11-27",
+          "2027-01-29"
+        ]
+      }
+    }
   },
   "breaks": [
     {
-      "name": "Winter break",
-      "from": "2026-12-21",
-      "to": "2027-01-06"
+      "name": "All Saints’ Day",
+      "from": "2026-11-01",
+      "to": "2026-11-03"
     },
     {
       "name": "Independence Day",
       "from": "2026-11-11",
       "to": "2026-11-11"
+    },
+    {
+      "name": "Winter break",
+      "from": "2026-12-24",
+      "to": "2027-01-08"
     }
   ],
   "campuses": [
@@ -31,80 +80,397 @@
       "address": "ul. Olszewska 12, 00-792 Warszawa"
     }
   ],
-  "programmes": [
+  "semesters": [
     {
-      "id": "application-programming",
-      "name": "Application Programming",
+      "id": "AI I",
       "field": "Computer Engineering",
-      "semesters": [
+      "number": 1,
+      "choices": [
         {
-          "id": "III",
-          "year": "2nd year",
-          "groups": [
-            "A",
-            "B"
-          ]
-        },
-        {
-          "id": "V",
-          "year": "3rd year",
-          "groups": [
-            "A",
-            "B"
+          "label": "Language course",
+          "options": [
+            {
+              "group": "AI I P",
+              "label": "Polish"
+            }
           ]
         }
       ]
     },
     {
-      "id": "cybersecurity",
-      "name": "Cybersecurity",
+      "id": "AI III",
       "field": "Computer Engineering",
-      "semesters": [
+      "number": 3,
+      "choices": [
         {
-          "id": "III",
-          "year": "2nd year",
-          "groups": [
-            "A",
-            "B"
+          "label": "Numbered group",
+          "options": [
+            {
+              "group": "AI III 01",
+              "label": "01"
+            },
+            {
+              "group": "AI III 02",
+              "label": "02"
+            }
           ]
         },
         {
-          "id": "V",
-          "year": "3rd year",
-          "groups": [
-            "A",
-            "B"
+          "label": "Language course",
+          "options": [
+            {
+              "group": "AI III P",
+              "label": "Polish"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AI IV",
+      "field": "Computer Engineering",
+      "number": 4,
+      "choices": [
+        {
+          "label": "Major",
+          "options": [
+            {
+              "group": "AI IV AP",
+              "label": "Application Programming"
+            },
+            {
+              "group": "AI IV CYB",
+              "label": "Cybersecurity"
+            }
+          ]
+        },
+        {
+          "label": "Numbered group",
+          "options": [
+            {
+              "group": "AI IV 01",
+              "label": "01"
+            },
+            {
+              "group": "AI IV 02",
+              "label": "02"
+            }
+          ]
+        },
+        {
+          "label": "Language course",
+          "options": [
+            {
+              "group": "AI IV E",
+              "label": "English"
+            },
+            {
+              "group": "AI IV P",
+              "label": "Polish"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AI V",
+      "field": "Computer Engineering",
+      "number": 5,
+      "choices": [
+        {
+          "label": "Major",
+          "options": [
+            {
+              "group": "AI V AP",
+              "label": "Application Programming"
+            },
+            {
+              "group": "AI V CYB",
+              "label": "Cybersecurity"
+            }
+          ]
+        },
+        {
+          "label": "Numbered group",
+          "options": [
+            {
+              "group": "AI V 01",
+              "label": "01"
+            },
+            {
+              "group": "AI V 02",
+              "label": "02"
+            }
+          ]
+        },
+        {
+          "label": "Laboratory group",
+          "options": [
+            {
+              "group": "AI V A",
+              "label": "A"
+            },
+            {
+              "group": "AI V B",
+              "label": "B"
+            },
+            {
+              "group": "AI V C",
+              "label": "C"
+            }
+          ]
+        },
+        {
+          "label": "Project group",
+          "options": [
+            {
+              "group": "AI V AP D",
+              "label": "D"
+            },
+            {
+              "group": "AI V AP E",
+              "label": "E"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AI VI",
+      "field": "Computer Engineering",
+      "number": 6,
+      "choices": [
+        {
+          "label": "Major",
+          "options": [
+            {
+              "group": "AI VI AP",
+              "label": "Application Programming"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AI VII",
+      "field": "Computer Engineering",
+      "number": 7,
+      "choices": [
+        {
+          "label": "Major",
+          "options": [
+            {
+              "group": "AI VII CYB",
+              "label": "Cybersecurity"
+            }
+          ]
+        },
+        {
+          "label": "Numbered group",
+          "options": [
+            {
+              "group": "AI VII 01",
+              "label": "01"
+            },
+            {
+              "group": "AI VII 02",
+              "label": "02"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AC I",
+      "field": "Mechanical Engineering",
+      "number": 1,
+      "choices": [
+        {
+          "label": "Language course",
+          "options": [
+            {
+              "group": "AC I P",
+              "label": "Polish"
+            }
           ]
         }
       ]
     }
   ],
   "classes": [
-    {"id":"alg-lec","title":"Algorithms and Data Structures","teacher":"A. Nowak","type":"lecture","programmes":["application-programming","cybersecurity"],"semester":"III","group":null,"day":1,"start":"09:50","end":"11:30","mode":"online","room":null,"zoom":null,"span":"whole"},
-    {"id":"alg-lab-a","title":"Algorithms and Data Structures","teacher":"A. Nowak","type":"laboratory","programmes":["application-programming","cybersecurity"],"semester":"III","group":"A","day":2,"start":"09:50","end":"11:30","mode":"campus","room":"R 12","zoom":null,"span":"whole"},
-    {"id":"alg-lab-b","title":"Algorithms and Data Structures","teacher":"A. Nowak","type":"laboratory","programmes":["application-programming","cybersecurity"],"semester":"III","group":"B","day":2,"start":"11:40","end":"13:20","mode":"campus","room":"R 12","zoom":null,"span":"whole"},
-    {"id":"db1-lec","title":"Databases I","teacher":"M. Zielińska","type":"lecture","programmes":["application-programming","cybersecurity"],"semester":"III","group":null,"day":3,"start":"17:10","end":"18:50","mode":"online","room":null,"zoom":null,"span":"whole"},
-    {"id":"db1-lab-a","title":"Databases I","teacher":"M. Zielińska","type":"laboratory","programmes":["application-programming","cybersecurity"],"semester":"III","group":"A","day":4,"start":"14:00","end":"15:40","mode":"campus","room":"R 14 A","zoom":null,"span":"whole"},
-    {"id":"db1-lab-b","title":"Databases I","teacher":"M. Zielińska","type":"laboratory","programmes":["application-programming","cybersecurity"],"semester":"III","group":"B","day":4,"start":"15:50","end":"17:30","mode":"campus","room":"R 14 A","zoom":null,"span":"whole"},
-    {"id":"os-lec","title":"Operating Systems","teacher":"T. Lewandowski","type":"lecture","programmes":["application-programming","cybersecurity"],"semester":"III","group":null,"day":2,"start":"17:10","end":"18:50","mode":"online","room":null,"zoom":null,"span":"first"},
-    {"id":"oop-ex","title":"Object-Oriented Programming","teacher":"P. Wiśniewski","type":"exercise","programmes":["application-programming"],"semester":"III","group":null,"day":5,"start":"09:50","end":"11:30","mode":"campus","room":"O 203","zoom":null,"span":"whole"},
-    {"id":"sec-ex","title":"Introduction to Cybersecurity","teacher":"T. Lewandowski","type":"exercise","programmes":["cybersecurity"],"semester":"III","group":null,"day":5,"start":"11:40","end":"13:20","mode":"campus","room":"O 105","zoom":null,"span":"whole"},
-    {"id":"auto-lec","title":"Automation and Robotization","teacher":"J. Kowalska","type":"lecture","programmes":["application-programming","cybersecurity"],"semester":"V","group":null,"day":1,"start":"09:50","end":"11:30","mode":"online","room":null,"zoom":null,"span":"first"},
-    {"id":"emb-lec","title":"Embedded Systems","teacher":"J. Kowalska","type":"lecture","programmes":["application-programming","cybersecurity"],"semester":"V","group":null,"day":1,"start":"09:50","end":"11:30","mode":"online","room":null,"zoom":null,"span":"second"},
-    {"id":"se-lec","title":"Software Engineering","teacher":"A. Nowak","type":"lecture","programmes":["application-programming","cybersecurity"],"semester":"V","group":null,"day":1,"start":"17:10","end":"18:50","mode":"online","room":null,"zoom":null,"span":"whole"},
-    {"id":"cg-lec","title":"Computer Graphics","teacher":"P. Wiśniewski","type":"lecture","programmes":["application-programming"],"semester":"V","group":null,"day":1,"start":"19:00","end":"20:40","mode":"online","room":null,"zoom":null,"span":"whole"},
-    {"id":"db2-lab-a","title":"Databases II","teacher":"M. Zielińska","type":"laboratory","programmes":["application-programming","cybersecurity"],"semester":"V","group":"A","day":2,"start":"09:50","end":"11:30","mode":"campus","room":"R 14 A","zoom":null,"span":"whole"},
-    {"id":"db2-lab-b","title":"Databases II","teacher":"M. Zielińska","type":"laboratory","programmes":["application-programming","cybersecurity"],"semester":"V","group":"B","day":2,"start":"11:40","end":"13:20","mode":"campus","room":"R 14 A","zoom":null,"span":"whole"},
-    {"id":"ee-ex","title":"Electrical Engineering and Electronics","teacher":"T. Lewandowski","type":"exercise","programmes":["application-programming","cybersecurity"],"semester":"V","group":null,"day":2,"start":"14:00","end":"15:40","mode":"campus","room":"R 21","zoom":null,"span":"whole"},
-    {"id":"se-proj-a","title":"Software Engineering","teacher":"A. Nowak","type":"project","programmes":["application-programming","cybersecurity"],"semester":"V","group":"A","day":3,"start":"11:40","end":"13:20","mode":"campus","room":"R 12","zoom":null,"span":"whole"},
-    {"id":"se-proj-b","title":"Software Engineering","teacher":"A. Nowak","type":"project","programmes":["application-programming","cybersecurity"],"semester":"V","group":"B","day":3,"start":"09:50","end":"11:30","mode":"campus","room":"R 12","zoom":null,"span":"whole"},
-    {"id":"net-lab-a","title":"Network Security","teacher":"T. Lewandowski","type":"laboratory","programmes":["cybersecurity"],"semester":"V","group":"A","day":3,"start":"14:00","end":"15:40","mode":"campus","room":"O 105","zoom":null,"span":"whole"},
-    {"id":"net-lab-b","title":"Network Security","teacher":"T. Lewandowski","type":"laboratory","programmes":["cybersecurity"],"semester":"V","group":"B","day":3,"start":"15:50","end":"17:30","mode":"campus","room":"O 105","zoom":null,"span":"whole"},
-    {"id":"mob-lab-a","title":"Mobile Applications","teacher":"P. Wiśniewski","type":"laboratory","programmes":["application-programming"],"semester":"V","group":"A","day":4,"start":"09:50","end":"11:30","mode":"campus","room":"O 203","zoom":null,"span":"whole"},
-    {"id":"mob-lab-b","title":"Mobile Applications","teacher":"P. Wiśniewski","type":"laboratory","programmes":["application-programming"],"semester":"V","group":"B","day":4,"start":"11:40","end":"13:20","mode":"campus","room":"O 203","zoom":null,"span":"whole"},
-    {"id":"cry-lec","title":"Applied Cryptography","teacher":"M. Zielińska","type":"lecture","programmes":["cybersecurity"],"semester":"V","group":null,"day":4,"start":"11:40","end":"13:20","mode":"online","room":null,"zoom":null,"span":"whole"},
-    {"id":"cg-lab-a","title":"Computer Graphics","teacher":"P. Wiśniewski","type":"laboratory","programmes":["application-programming"],"semester":"V","group":"A","day":4,"start":"11:40","end":"13:20","mode":"campus","room":"O 203","zoom":null,"span":"whole"},
-    {"id":"cg-lab-b","title":"Computer Graphics","teacher":"P. Wiśniewski","type":"laboratory","programmes":["application-programming"],"semester":"V","group":"B","day":4,"start":"09:50","end":"11:30","mode":"campus","room":"O 203","zoom":null,"span":"whole"},
-    {"id":"ds-lec","title":"Diploma Seminar","teacher":"M. Zielińska","type":"exercise","programmes":["application-programming","cybersecurity"],"semester":"V","group":null,"day":5,"start":"10:00","end":"11:40","mode":"campus","room":"R 8","zoom":null,"span":"second"}
+    {"id":"ac-i-0854f5d8","title":"Mathematics I","teacher":"I. Nowakowska","type":"exercise","groups":["AC I"],"day":1,"start":"08:00","end":"09:40","dates":["2026-11-23"],"mode":"campus","room":"O 22","note":null},
+    {"id":"ac-i-e83c5103","title":"Mathematics I","teacher":"I. Nowakowska","type":"exercise","groups":["AC I"],"day":1,"start":"13:30","end":"15:10","dates":["2026-10-05","2026-10-26","2026-11-09","2026-11-16","2026-11-23"],"mode":"campus","room":"O 22","note":"The official schedule also lists 10.10, which is not a Monday. Ask the dean’s office."},
+    {"id":"ac-i-2ca36f55","title":"Materials Science I","teacher":"D. Myszka","type":"lecture","groups":["AC I"],"day":1,"start":"15:20","end":"17:15","dates":["2026-10-05","2026-10-26","2026-11-09","2026-11-16","2026-11-23"],"mode":"online","room":"R 16","note":null},
+    {"id":"ac-i-41f48b0c","title":"Ecology and Environmental Protection","teacher":"M. Grabowski","type":"lecture","groups":["AC I"],"day":1,"start":"10:00","end":"13:00","dates":["2026-11-30","2026-12-07","2026-12-14","2026-12-21","2027-01-11","2027-01-18","2027-01-25"],"mode":"campus","room":"O 22","note":null},
+    {"id":"ac-i-b8882dd4","title":"Materials Science I","teacher":"D. Myszka","type":"lecture","groups":["AC I"],"day":1,"start":"13:30","end":"15:25","dates":["2026-12-07","2026-12-14","2026-12-21","2027-01-11","2027-01-18","2027-01-25"],"mode":"campus","room":"R 16","note":null},
+    {"id":"ac-i-1064b69f","title":"Materials Science I","teacher":"D. Myszka","type":"lecture","groups":["AC I"],"day":1,"start":"15:30","end":"17:30","dates":["2027-01-25"],"mode":"campus","room":"R 16","note":null},
+    {"id":"ac-i-abcd0baa","title":"Mathematics I","teacher":"I. Nowakowska","type":"exercise","groups":["AC I"],"day":2,"start":"14:00","end":"15:40","dates":["2026-12-01","2026-12-15","2026-12-22","2027-01-12","2027-01-19","2027-01-26"],"mode":"campus","room":"O 22","note":null},
+    {"id":"ac-i-6ae0fa5c","title":"Mathematics I","teacher":"I. Nowakowska","type":"exercise","groups":["AC I"],"day":2,"start":"14:00","end":"15:40","dates":["2026-12-08"],"mode":"campus","room":"R 11","note":null},
+    {"id":"ac-i-66049414","title":"Polish Course I","teacher":"B. Rakowska","type":"exercise","groups":["AC I P"],"day":3,"start":"08:00","end":"09:40","dates":["2026-12-02","2026-12-09","2026-12-16","2026-12-23","2027-01-13","2027-01-20","2027-01-27"],"mode":"campus","room":"R 11","note":null},
+    {"id":"ac-i-6500b8c2","title":"Materials Science I","teacher":"K. Figurski","type":"exercise","groups":["AC I"],"day":4,"start":"13:30","end":"15:10","dates":["2026-10-08","2026-10-15","2026-10-22","2026-10-29","2026-11-05","2026-11-12","2026-11-19"],"mode":"campus","room":"R 41","note":null},
+    {"id":"ac-i-72f7a996","title":"Materials Science I","teacher":"K. Figurski","type":"exercise","groups":["AC I"],"day":4,"start":"11:40","end":"13:20","dates":["2026-11-26","2026-12-03","2026-12-10","2026-12-17","2027-01-14","2027-01-21","2027-01-28"],"mode":"campus","room":"R 41","note":null},
+    {"id":"ac-i-b3dc1a5b","title":"Engineering Mechanics","teacher":"R. Domański","type":"exercise","groups":["AC I"],"day":4,"start":"13:30","end":"16:40","dates":["2026-11-26","2026-12-10","2026-12-17","2027-01-14","2027-01-21","2027-01-28"],"mode":"campus","room":"R 11","note":null},
+    {"id":"ac-i-3315dc78","title":"Mathematics I","teacher":"I. Nowakowska","type":"lecture","groups":["AC I"],"day":5,"start":"08:00","end":"09:40","dates":["2026-10-09","2026-10-16","2026-10-23","2026-10-30","2026-11-06","2026-11-13","2026-11-20","2026-11-27","2026-12-04","2026-12-11","2026-12-18","2027-01-15","2027-01-22","2027-01-29"],"mode":"online","room":null,"note":null},
+    {"id":"ac-i-e50eb44f","title":"Basics of Economics","teacher":"E. Pałucka","type":"lecture","groups":["AC I"],"day":5,"start":"09:50","end":"11:30","dates":["2026-10-09","2026-10-16","2026-10-23","2026-12-11","2026-12-18","2027-01-15","2027-01-22","2027-01-29"],"mode":"online","room":null,"note":null},
+    {"id":"ac-i-a7af795a","title":"Basics of Economics","teacher":"A. Wójtowicz","type":"lecture","groups":["AC I"],"day":5,"start":"11:40","end":"13:20","dates":["2026-11-13","2026-11-20","2026-11-27","2026-12-04"],"mode":"online","room":null,"note":null},
+    {"id":"ac-i-1bcbf2bb","title":"Engineering Mechanics","teacher":"R. Domański","type":"lecture","groups":["AC I"],"day":5,"start":"13:30","end":"15:10","dates":["2026-10-09","2026-10-16","2026-10-23","2026-10-30","2026-11-06","2026-11-13","2026-11-20","2026-11-27","2026-12-04","2026-12-11","2026-12-18","2027-01-15","2027-01-22","2027-01-29"],"mode":"online","room":null,"note":null},
+    {"id":"ac-i-d294ca95","title":"Engineering Mechanics","teacher":"R. Domański","type":"exercise","groups":["AC I"],"day":5,"start":"15:20","end":"17:00","dates":["2026-12-11","2026-12-18"],"mode":"online","room":null,"note":"The Zoom link in the official schedule does not match its meeting number. Ask the teacher for the right one."},
+    {"id":"ac-i-6eb3a9ec","title":"Basics of Management","teacher":"J. Fazlagić","type":"lecture","groups":["AC I"],"day":5,"start":"17:10","end":"18:50","dates":["2026-10-16","2026-10-23","2026-10-30","2026-11-13","2026-11-20","2026-11-27","2026-12-04","2026-12-18","2027-01-15","2027-01-22","2027-01-29"],"mode":"online","room":null,"note":null},
+    {"id":"ac-i-2d7b7689","title":"Basics of Management","teacher":"J. Fazlagić","type":"lecture","groups":["AC I"],"day":5,"start":"17:10","end":"19:30","dates":["2026-11-06","2026-12-11"],"mode":"online","room":null,"note":null},
+    {"id":"ac-i-8b0a3f04","title":"Basics of Economics","teacher":"A. Wójtowicz","type":"lecture","groups":["AC I"],"day":5,"start":"19:00","end":"20:40","dates":["2026-11-20","2026-11-27"],"mode":"online","room":null,"note":null},
+    {"id":"ai-i-996bddb3","title":"Mathematics I","teacher":"I. Nowakowska","type":"exercise","groups":["AI I"],"day":1,"start":"08:00","end":"09:40","dates":["2026-10-26"],"mode":"campus","room":"O 11","note":null},
+    {"id":"ai-i-77985d62","title":"Mathematics I","teacher":"I. Nowakowska","type":"exercise","groups":["AI I"],"day":1,"start":"09:50","end":"11:30","dates":["2026-10-05","2026-10-19","2026-10-26","2026-11-09","2026-11-16","2026-11-23"],"mode":"campus","room":"O 11","note":null},
+    {"id":"ai-i-c9957ec7","title":"Logic and Set Theory","teacher":"D. Buczyńska","type":"exercise","groups":["AI I"],"day":1,"start":"08:00","end":"09:40","dates":["2026-11-30","2026-12-07","2026-12-14","2026-12-21","2027-01-11","2027-01-18","2027-01-25"],"mode":"campus","room":"R 35","note":null},
+    {"id":"ai-i-7ff8f83b","title":"Logic and Set Theory","teacher":"D. Buczyńska","type":"exercise","groups":["AI I"],"day":1,"start":"09:50","end":"11:30","dates":["2026-11-30","2026-12-07","2026-12-14","2026-12-21","2027-01-11","2027-01-18","2027-01-25"],"mode":"campus","room":"R 35","note":null},
+    {"id":"ai-i-2754085b","title":"Introduction to Computer Science","teacher":"J. Kuta","type":"lecture","groups":["AI I"],"day":2,"start":"08:00","end":"09:40","dates":["2026-12-15"],"mode":"campus","room":"R 4","note":null},
+    {"id":"ai-i-e771a1ba","title":"Introduction to Computer Science","teacher":"J. Kuta","type":"exercise","groups":["AI I"],"day":2,"start":"08:00","end":"09:40","dates":["2026-12-22"],"mode":"campus","room":"R 15","note":null},
+    {"id":"ai-i-3cef926b","title":"Introduction to Computer Science","teacher":"J. Kuta","type":"lecture","groups":["AI I"],"day":2,"start":"09:50","end":"11:30","dates":["2026-10-06","2026-10-13","2026-10-20","2026-10-27","2026-11-10","2026-11-17","2026-11-24","2026-12-08","2026-12-15","2026-12-22","2027-01-12","2027-01-19","2027-01-26"],"mode":"campus","room":"R 4","note":null},
+    {"id":"ai-i-134fd41e","title":"Introduction to Computer Science","teacher":"J. Kuta","type":"exercise","groups":["AI I"],"day":2,"start":"11:40","end":"13:20","dates":["2026-12-08","2026-12-15","2026-12-22","2027-01-12","2027-01-19","2027-01-26"],"mode":"campus","room":"R 15","note":null},
+    {"id":"ai-i-6d8409d8","title":"Basics of Computer Programming","teacher":"P. Guchek","type":"exercise","groups":["AI I"],"day":2,"start":"14:00","end":"15:40","dates":["2026-12-01","2026-12-08","2026-12-15","2026-12-22","2027-01-12","2027-01-19","2027-01-26"],"mode":"campus","room":"R 15","note":null},
+    {"id":"ai-i-ecd6624d","title":"Mathematics I","teacher":"I. Nowakowska","type":"exercise","groups":["AI I"],"day":2,"start":"15:50","end":"17:30","dates":["2026-12-01","2026-12-15","2026-12-22","2027-01-12","2027-01-19","2027-01-26"],"mode":"campus","room":"O 22","note":null},
+    {"id":"ai-i-28a8284f","title":"Mathematics I","teacher":"I. Nowakowska","type":"exercise","groups":["AI I"],"day":2,"start":"15:50","end":"17:10","dates":["2026-12-08"],"mode":"campus","room":"R 11","note":null},
+    {"id":"ai-i-afc32885","title":"Polish Course I","teacher":"B. Rakowska","type":"exercise","groups":["AI I P"],"day":3,"start":"08:00","end":"09:40","dates":["2026-12-02","2026-12-09","2026-12-16","2026-12-23","2027-01-13","2027-01-20","2027-01-27"],"mode":"campus","room":"R 11","note":null},
+    {"id":"ai-i-6067c0a2","title":"Basics of Computer Programming","teacher":"P. Guchek","type":"lecture","groups":["AI I"],"day":4,"start":"11:40","end":"13:20","dates":["2026-10-08","2026-10-15","2026-10-22","2026-10-29","2026-11-05","2026-11-12","2026-11-19"],"mode":"online","room":"R 15","note":null},
+    {"id":"ai-i-f2d82ef0","title":"Basics of Computer Programming","teacher":"P. Guchek","type":"laboratory","groups":["AI I"],"day":4,"start":"13:30","end":"15:10","dates":["2026-10-08","2026-10-15","2026-10-22","2026-10-29","2026-11-05","2026-11-12","2026-11-19"],"mode":"online","room":"R 15","note":null},
+    {"id":"ai-i-a50352a5","title":"Basics of Computer Programming","teacher":"P. Guchek","type":"lecture","groups":["AI I"],"day":4,"start":"08:00","end":"09:40","dates":["2026-11-26","2026-12-03","2026-12-10","2026-12-17","2027-01-14","2027-01-21","2027-01-28"],"mode":"campus","room":"R 25","note":null},
+    {"id":"ai-i-1e358c7a","title":"Basics of Computer Programming","teacher":"P. Guchek","type":"laboratory","groups":["AI I"],"day":4,"start":"09:50","end":"11:30","dates":["2026-11-26","2026-12-03","2026-12-10","2026-12-17","2027-01-14","2027-01-21","2027-01-28"],"mode":"campus","room":"R 15","note":null},
+    {"id":"ai-i-60730d2b","title":"Mathematics I","teacher":"I. Nowakowska","type":"lecture","groups":["AI I"],"day":5,"start":"08:00","end":"09:40","dates":["2026-10-09","2026-10-16","2026-10-23","2026-10-30","2026-11-06","2026-11-13","2026-11-20","2026-11-27","2026-12-04","2026-12-11","2026-12-18","2027-01-15","2027-01-22","2027-01-29"],"mode":"online","room":null,"note":null},
+    {"id":"ai-i-f1a5d3b5","title":"Basics of Economics","teacher":"E. Pałucka","type":"lecture","groups":["AI I"],"day":5,"start":"09:50","end":"11:30","dates":["2026-10-09","2026-10-16","2026-10-23","2027-01-15","2027-01-22","2027-01-29"],"mode":"online","room":null,"note":null},
+    {"id":"ai-i-e4543abd","title":"Basics of Economics","teacher":"A. Wójtowicz","type":"lecture","groups":["AI I"],"day":5,"start":"11:40","end":"13:20","dates":["2026-11-13","2026-11-20","2026-11-27","2026-12-04","2026-12-11","2026-12-18"],"mode":"online","room":null,"note":null},
+    {"id":"ai-i-d924bd39","title":"Logic and Set Theory","teacher":"D. Buczyńska","type":"lecture","groups":["AI I"],"day":5,"start":"15:20","end":"17:00","dates":["2026-10-09","2026-10-16","2026-10-23","2026-10-30","2026-11-06","2026-11-13","2026-11-20","2026-11-27","2026-12-04","2026-12-11","2026-12-18","2027-01-15","2027-01-22","2027-01-29"],"mode":"online","room":null,"note":null},
+    {"id":"ai-i-5c31840b","title":"Basics of Management","teacher":"J. Fazlagić","type":"lecture","groups":["AI I"],"day":5,"start":"17:10","end":"18:50","dates":["2026-10-16","2026-10-23","2026-10-30","2026-11-13","2026-11-20","2026-11-27","2026-12-04","2026-12-18","2027-01-15","2027-01-22","2027-01-29"],"mode":"online","room":null,"note":null},
+    {"id":"ai-i-75fc63e0","title":"Basics of Management","teacher":"J. Fazlagić","type":"lecture","groups":["AI I"],"day":5,"start":"17:10","end":"19:30","dates":["2026-11-06","2026-12-11"],"mode":"online","room":null,"note":null},
+    {"id":"ai-i-b14dc91c","title":"Basics of Economics","teacher":"A. Wójtowicz","type":"lecture","groups":["AI I"],"day":5,"start":"19:00","end":"20:40","dates":["2026-11-20","2026-11-27"],"mode":"online","room":null,"note":null},
+    {"id":"ai-iii-82ffc9cd","title":"Statistics","teacher":"I. Nowakowska","type":"exercise","groups":["AI III"],"day":1,"start":"08:00","end":"09:40","dates":["2026-11-09","2026-11-16"],"mode":"campus","room":"O 22","note":null},
+    {"id":"ai-iii-61b03180","title":"Statistics","teacher":"I. Nowakowska","type":"exercise","groups":["AI III"],"day":1,"start":"11:40","end":"13:20","dates":["2026-10-05","2026-10-19","2026-10-26","2026-11-09","2026-11-16","2026-11-23"],"mode":"campus","room":"O 11","note":null},
+    {"id":"ai-iii-c93baea0","title":"Statistics","teacher":"I. Nowakowska","type":"exercise","groups":["AI III"],"day":1,"start":"15:20","end":"17:00","dates":["2026-10-05","2026-10-19","2026-10-26","2026-11-09","2026-11-16","2026-11-23"],"mode":"campus","room":"O 22","note":null},
+    {"id":"ai-iii-98065d72","title":"Polish Course III","teacher":"B. Rakowska","type":"exercise","groups":["AI III P"],"day":1,"start":"08:00","end":"09:40","dates":["2026-11-30","2026-12-07","2026-12-14","2026-12-21","2027-01-11","2027-01-18","2027-01-25"],"mode":"campus","room":"R 36","note":null},
+    {"id":"ai-iii-665a7e7c","title":"Signals and Information Theory","teacher":"P. Guchek","type":"exercise","groups":["AI III"],"day":1,"start":"11:40","end":"13:20","dates":["2026-11-30","2026-12-07","2026-12-14","2026-12-21","2027-01-11","2027-01-18","2027-01-25"],"mode":"campus","room":"R 14 B","note":null},
+    {"id":"ai-iii-85faf2bb","title":"Signals and Information Theory","teacher":"P. Guchek","type":"lecture","groups":["AI III"],"day":1,"start":"13:30","end":"15:10","dates":["2026-11-30","2026-12-07","2026-12-14","2026-12-21","2027-01-11","2027-01-18","2027-01-25"],"mode":"campus","room":"R 25","note":null},
+    {"id":"ai-iii-1f68a0eb","title":"Signals and Information Theory","teacher":"P. Guchek","type":"lecture","groups":["AI III"],"day":1,"start":"15:20","end":"17:00","dates":["2026-11-30","2026-12-07","2026-12-14","2026-12-21","2027-01-11","2027-01-18","2027-01-25"],"mode":"campus","room":"R 25","note":null},
+    {"id":"ai-iii-9d0a467f","title":"Social Aspects of the Internet","teacher":"W. Czarnecka","type":"lecture","groups":["AI III"],"day":2,"start":"09:50","end":"11:30","dates":["2026-11-17"],"mode":"online","room":null,"note":null},
+    {"id":"ai-iii-ac208697","title":"Social Aspects of the Internet","teacher":"W. Czarnecka","type":"lecture","groups":["AI III"],"day":2,"start":"11:40","end":"13:20","dates":["2026-11-17"],"mode":"online","room":null,"note":null},
+    {"id":"ai-iii-25503abe","title":"Social Aspects of the Internet","teacher":"W. Czarnecka","type":"lecture","groups":["AI III"],"day":2,"start":"15:20","end":"17:00","dates":["2026-10-06","2026-10-13","2026-10-20","2026-10-27","2026-11-10","2026-11-17"],"mode":"online","room":null,"note":null},
+    {"id":"ai-iii-8dcf76b8","title":"Social Aspects of the Internet","teacher":"W. Czarnecka","type":"lecture","groups":["AI III"],"day":2,"start":"17:10","end":"18:50","dates":["2026-10-06","2026-10-13","2026-10-20","2026-10-27","2026-11-10","2026-11-17"],"mode":"online","room":null,"note":null},
+    {"id":"ai-iii-e5de5442","title":"Physics I","teacher":"P. Miszta","type":"lecture","groups":["AI III"],"day":3,"start":"08:00","end":"09:40","dates":["2026-10-07","2026-10-14","2026-10-21","2026-10-28","2026-11-04","2026-11-18","2026-11-25"],"mode":"campus","room":"O 27","note":null},
+    {"id":"ai-iii-50a8df21","title":"Physics I","teacher":"P. Miszta","type":"exercise","groups":["AI III"],"day":3,"start":"09:50","end":"11:30","dates":["2026-10-07","2026-10-14","2026-10-21","2026-10-28","2026-11-04","2026-11-18","2026-11-25"],"mode":"campus","room":"R 43","note":null},
+    {"id":"ai-iii-15992a9d","title":"Computer Architecture","teacher":"P. Brudny","type":"laboratory","groups":["AI III 01"],"day":3,"start":"11:40","end":"13:20","dates":["2026-10-07","2026-10-14","2026-10-21","2026-10-28","2026-11-04","2026-11-18","2026-11-25"],"mode":"campus","room":"O 27","note":null},
+    {"id":"ai-iii-191d6a7e","title":"Computer Architecture","teacher":"P. Brudny","type":"laboratory","groups":["AI III 02"],"day":3,"start":"13:30","end":"15:10","dates":["2026-10-07","2026-10-14","2026-10-21","2026-10-28","2026-11-04","2026-11-18","2026-11-25"],"mode":"campus","room":"O 27","note":null},
+    {"id":"ai-iii-d24639d2","title":"Event-Driven Programming","teacher":"P. Brudny","type":"laboratory","groups":["AI III 02"],"day":3,"start":"09:50","end":"11:30","dates":["2026-12-02","2026-12-09","2026-12-16","2026-12-23","2027-01-13","2027-01-20","2027-01-27"],"mode":"campus","room":"R 41","note":null},
+    {"id":"ai-iii-30966904","title":"Event-Driven Programming","teacher":"P. Brudny","type":"laboratory","groups":["AI III 01"],"day":3,"start":"11:40","end":"13:20","dates":["2026-12-02","2026-12-09","2026-12-16","2026-12-23","2027-01-13","2027-01-20","2027-01-27"],"mode":"campus","room":"R 41","note":null},
+    {"id":"ai-iii-7445d49f","title":"Algorithms and Data Structure","teacher":"M. Paprzycki","type":"laboratory","groups":["AI III 02"],"day":4,"start":"11:40","end":"13:20","dates":["2026-11-26","2026-12-03","2026-12-10","2026-12-17","2027-01-14","2027-01-21","2027-01-28"],"mode":"campus","room":"R 15","note":null},
+    {"id":"ai-iii-906a518b","title":"Algorithms and Data Structure","teacher":"M. Paprzycki","type":"laboratory","groups":["AI III 01"],"day":4,"start":"13:30","end":"15:10","dates":["2026-11-26","2026-12-03","2026-12-10","2026-12-17","2027-01-14","2027-01-21","2027-01-28"],"mode":"campus","room":"R 33","note":null},
+    {"id":"ai-iii-5c931d50","title":"Algorithms and Data Structure","teacher":"M. Paprzycki","type":"lecture","groups":["AI III"],"day":5,"start":"08:00","end":"09:40","dates":["2026-10-09","2026-10-16","2026-10-23","2026-10-30","2026-11-06","2026-11-27","2026-12-04","2026-12-11","2026-12-18","2027-01-15","2027-01-22","2027-01-29"],"mode":"online","room":null,"note":null},
+    {"id":"ai-iii-330867ad","title":"Event-Driven Programming","teacher":"P. Brudny","type":"lecture","groups":["AI III"],"day":5,"start":"09:50","end":"11:30","dates":["2026-10-09","2026-10-16","2026-10-23","2026-10-30","2026-11-06","2026-11-13","2026-11-20","2026-11-27","2026-12-04","2026-12-11","2026-12-18","2027-01-15","2027-01-22","2027-01-29"],"mode":"online","room":null,"note":null},
+    {"id":"ai-iii-e3e26173","title":"Computer Architecture","teacher":"P. Brudny","type":"lecture","groups":["AI III"],"day":5,"start":"11:40","end":"15:10","dates":["2026-10-09","2026-10-16","2026-10-23","2026-10-30","2026-11-06","2026-11-13","2026-11-20"],"mode":"online","room":null,"note":null},
+    {"id":"ai-iii-965eb0a0","title":"Statistics","teacher":"I. Nowakowska","type":"lecture","groups":["AI III"],"day":5,"start":"15:20","end":"17:00","dates":["2026-10-09","2026-10-16","2026-10-23","2026-10-30","2026-11-06","2026-11-13","2026-11-20"],"mode":"online","room":null,"note":null},
+    {"id":"ai-iii-c1972cd8","title":"Algorithms and Data Structure","teacher":"M. Paprzycki","type":"lecture","groups":["AI III"],"day":5,"start":"15:20","end":"17:00","dates":["2026-12-18","2027-01-15"],"mode":"online","room":null,"note":null},
+    {"id":"ai-iv-deb730fc","title":"Polish Course IV","teacher":"B. Rakowska","type":"exercise","groups":["AI IV P"],"day":1,"start":"11:40","end":"13:20","dates":["2026-10-05","2026-10-12","2026-10-19","2026-10-26","2026-11-09","2026-11-16","2026-11-23"],"mode":"campus","room":"R 36","note":null},
+    {"id":"ai-iv-47be7383","title":"Information Protection in Computer Networks I","teacher":"T. Kisielewicz","type":"lecture","groups":["AI IV CYB"],"day":1,"start":"17:30","end":"19:00","dates":["2027-01-18","2027-01-25"],"mode":"online","room":null,"note":null},
+    {"id":"ai-iv-0aa2b9dc","title":"Information Protection in Computer Networks I","teacher":"T. Kisielewicz","type":"lecture","groups":["AI IV CYB"],"day":2,"start":"11:30","end":"13:20","dates":["2026-12-01","2026-12-08","2026-12-15","2027-01-12","2027-01-19","2027-01-26"],"mode":"online","room":null,"note":null},
+    {"id":"ai-iv-7123e43a","title":"IT Project Management","teacher":"Ł. Koziara","type":"lecture","groups":["AI IV"],"day":2,"start":"15:20","end":"17:00","dates":["2026-10-06","2026-10-13","2026-10-20","2026-10-27","2026-11-10","2026-11-17","2026-11-24","2026-12-01","2026-12-08","2026-12-15","2026-12-22","2027-01-12","2027-01-19","2027-01-26"],"mode":"campus","room":"R 4","note":null},
+    {"id":"ai-iv-17348161","title":"IT Project Management","teacher":"Ł. Koziara","type":"exercise","groups":["AI IV"],"day":2,"start":"17:10","end":"18:50","dates":["2026-12-01","2026-12-08","2026-12-15","2026-12-22","2027-01-12","2027-01-19","2027-01-26"],"mode":"campus","room":"R 32","note":null},
+    {"id":"ai-iv-6c29a672","title":"Information Protection in Computer Networks I","teacher":"T. Kisielewicz","type":"lecture","groups":["AI IV CYB"],"day":2,"start":"19:50","end":"21:20","dates":["2026-12-01","2026-12-08","2026-12-15","2027-01-12","2027-01-19","2027-01-26"],"mode":"online","room":null,"note":null},
+    {"id":"ai-iv-2f7ed168","title":"Operating Systems","teacher":"A. Konopka","type":"lecture","groups":["AI IV"],"day":3,"start":"09:50","end":"11:30","dates":["2026-10-07","2026-10-14","2026-10-21","2026-10-28","2026-11-04","2026-11-18","2026-11-25","2026-12-02","2026-12-09","2026-12-16","2026-12-23","2027-01-13","2027-01-20","2027-01-27"],"mode":"campus","room":"R 32","note":null},
+    {"id":"ai-iv-d06160bf","title":"English Course IV","teacher":"B. Rakowska","type":"exercise","groups":["AI IV E"],"day":3,"start":"11:40","end":"13:20","dates":["2026-10-07","2026-10-14","2026-10-21","2026-10-28","2026-11-04","2026-11-18","2026-11-25"],"mode":"campus","room":"R 11","note":null},
+    {"id":"ai-iv-0e5c47b2","title":"Physics II","teacher":"P. Miszta","type":"laboratory","groups":["AI IV 01"],"day":3,"start":"15:20","end":"17:00","dates":["2026-10-07","2026-10-14","2026-10-21","2026-10-28","2026-11-04","2026-11-18","2026-11-25"],"mode":"campus","room":"R 45","note":null},
+    {"id":"ai-iv-48a0e93d","title":"Physics II","teacher":"P. Miszta","type":"laboratory","groups":["AI IV 02"],"day":3,"start":"17:10","end":"18:50","dates":["2026-10-07","2026-10-14","2026-10-21","2026-10-28","2026-11-04","2026-11-18","2026-11-25"],"mode":"campus","room":"R 45","note":null},
+    {"id":"ai-iv-811c4365","title":"Operating Systems","teacher":"A. Konopka","type":"laboratory","groups":["AI IV 02"],"day":3,"start":"15:20","end":"17:00","dates":["2026-12-02","2026-12-09","2026-12-16","2026-12-23","2027-01-13","2027-01-20","2027-01-27"],"mode":"campus","room":"R 32","note":null},
+    {"id":"ai-iv-f14693b3","title":"Operating Systems","teacher":"A. Konopka","type":"laboratory","groups":["AI IV 01"],"day":3,"start":"17:10","end":"18:50","dates":["2026-12-02","2026-12-09","2026-12-16","2026-12-23","2027-01-13","2027-01-20","2027-01-27"],"mode":"campus","room":"R 32","note":null},
+    {"id":"ai-iv-13ad1bd3","title":"Computer Networks I","teacher":"K. Figurski","type":"lecture","groups":["AI IV"],"day":4,"start":"08:00","end":"09:40","dates":["2026-10-08","2026-10-15","2026-10-22","2026-10-29","2026-11-05","2026-11-12","2026-11-19"],"mode":"campus","room":"R 32","note":null},
+    {"id":"ai-iv-879edfcc","title":"Computer Networks I","teacher":"K. Figurski","type":"laboratory","groups":["AI IV 01"],"day":4,"start":"09:50","end":"11:30","dates":["2026-10-08","2026-10-15","2026-10-22","2026-10-29","2026-11-05","2026-11-12","2026-11-19"],"mode":"campus","room":"R 32","note":null},
+    {"id":"ai-iv-6829c62e","title":"Computer Networks I","teacher":"K. Figurski","type":"laboratory","groups":["AI IV 02"],"day":4,"start":"11:40","end":"13:20","dates":["2026-10-08","2026-10-15","2026-10-22","2026-10-29","2026-11-05","2026-11-12","2026-11-19"],"mode":"campus","room":"R 32","note":null},
+    {"id":"ai-iv-12c0a0d9","title":"Information Protection in Computer Networks I","teacher":"T. Kisielewicz","type":"laboratory","groups":["AI IV CYB"],"day":4,"start":"13:40","end":"15:20","dates":["2026-10-08","2026-10-15","2026-10-22","2026-10-29","2026-11-05","2026-11-12","2026-11-19"],"mode":"campus","room":"R 31","note":null},
+    {"id":"ai-iv-ae409c1a","title":"Databases I","teacher":"A. Wocial","type":"laboratory","groups":["AI IV 02"],"day":4,"start":"08:00","end":"09:40","dates":["2026-11-26","2026-12-03","2026-12-10","2026-12-17","2027-01-14","2027-01-21","2027-01-28"],"mode":"campus","room":"R 33","note":null},
+    {"id":"ai-iv-15715c70","title":"Computer Networks I","teacher":"K. Figurski","type":"lecture","groups":["AI IV"],"day":4,"start":"09:50","end":"11:30","dates":["2026-11-26","2026-12-03","2026-12-10","2026-12-17","2027-01-14","2027-01-21","2027-01-28"],"mode":"campus","room":"R 32","note":null},
+    {"id":"ai-iv-b1dc6ca4","title":"Databases I","teacher":"A. Wocial","type":"laboratory","groups":["AI IV 01"],"day":4,"start":"11:40","end":"13:20","dates":["2026-11-26","2026-12-03","2026-12-10","2026-12-17","2027-01-14","2027-01-21","2027-01-28"],"mode":"campus","room":"R 33","note":null},
+    {"id":"ai-iv-729abaad","title":"Mobile Application Programming I","teacher":"K. Struniawski","type":"lecture","groups":["AI IV AP"],"day":5,"start":"08:00","end":"09:40","dates":["2026-10-09","2026-10-16","2026-10-23","2026-10-30","2026-11-06","2026-11-13","2026-11-20","2026-11-27","2026-12-04","2026-12-11","2026-12-18","2027-01-15","2027-01-22","2027-01-29"],"mode":"campus","room":"R 41","note":null},
+    {"id":"ai-iv-fea93e63","title":"Economic Law","teacher":"T. Machelski","type":"lecture","groups":["AI IV"],"day":5,"start":"09:50","end":"11:30","dates":["2026-10-09","2026-10-16","2026-10-23","2026-10-30","2026-11-06","2026-11-13","2026-11-20","2026-11-27","2026-12-04","2026-12-11","2026-12-18","2027-01-15","2027-01-22","2027-01-29"],"mode":"campus","room":"R 14 A","note":null},
+    {"id":"ai-iv-b8b6e1b3","title":"Principles of Web Development","teacher":"K. Struniawski","type":"laboratory","groups":["AI IV 01"],"day":5,"start":"11:40","end":"13:20","dates":["2026-10-09","2026-10-16","2026-10-23","2026-10-30","2026-11-06","2026-11-13","2026-11-20"],"mode":"campus","room":"R 14 B","note":null},
+    {"id":"ai-iv-ead379f9","title":"Principles of Web Development","teacher":"K. Struniawski","type":"laboratory","groups":["AI IV 02"],"day":5,"start":"13:30","end":"15:10","dates":["2026-10-09","2026-10-16","2026-10-23","2026-10-30","2026-11-06","2026-11-13","2026-11-20"],"mode":"campus","room":"R 14 B","note":null},
+    {"id":"ai-iv-d12c60f6","title":"Databases I","teacher":"A. Wocial","type":"lecture","groups":["AI IV"],"day":5,"start":"15:20","end":"17:00","dates":["2026-10-09","2026-10-16","2026-10-23","2026-10-30","2026-11-06","2026-11-13","2026-11-20","2026-11-27","2026-12-04","2026-12-11","2026-12-18","2027-01-15","2027-01-22","2027-01-29"],"mode":"campus","room":"R 14 A","note":null},
+    {"id":"ai-iv-d18f3dd1","title":"Principles of Web Development","teacher":"K. Struniawski","type":"lecture","groups":["AI IV"],"day":5,"start":"17:10","end":"18:50","dates":["2026-10-09","2026-10-16","2026-10-23","2026-10-30","2026-11-06","2026-11-13","2026-11-20","2026-11-27","2026-12-04","2026-12-11","2026-12-18","2027-01-15","2027-01-22","2027-01-29"],"mode":"campus","room":"R 14 B","note":null},
+    {"id":"ai-iv-4cb5793b","title":"Mobile Application Programming I","teacher":"K. Struniawski","type":"laboratory","groups":["AI IV AP"],"day":5,"start":"19:00","end":"20:40","dates":["2026-11-27","2026-12-04","2026-12-11","2026-12-18","2027-01-15","2027-01-22","2027-01-29"],"mode":"campus","room":"R 41","note":null},
+    {"id":"ai-v-3d983dfa","title":"Automation and Robotization","teacher":"R. Nowicki","type":"lecture","groups":["AI V"],"day":1,"start":"08:00","end":"09:40","dates":["2026-10-26","2026-11-09"],"mode":"online","room":null,"note":null},
+    {"id":"ai-v-71c1c31f","title":"Automation and Robotization","teacher":"R. Nowicki","type":"lecture","groups":["AI V"],"day":1,"start":"09:50","end":"11:30","dates":["2026-10-05","2026-10-12","2026-10-19","2026-10-26","2026-11-09"],"mode":"online","room":null,"note":null},
+    {"id":"ai-v-3c744b4f","title":"Computer Networks II","teacher":"K. Figurski","type":"lecture","groups":["AI V"],"day":1,"start":"11:40","end":"13:20","dates":["2026-11-30","2026-12-07","2026-12-14","2026-12-21","2027-01-11","2027-01-18","2027-01-25"],"mode":"online","room":null,"note":null},
+    {"id":"ai-v-8ba8e26f","title":"Information Protection in Computer Networks II","teacher":"T. Kisielewicz","type":"lecture","groups":["AI V CYB"],"day":1,"start":"15:20","end":"17:00","dates":["2026-10-05","2026-10-12","2026-10-19","2026-10-26","2026-11-09","2026-11-16"],"mode":"online","room":null,"note":null},
+    {"id":"ai-v-e763ba74","title":"Software Engineering","teacher":"M. Paprzycki","type":"lecture","groups":["AI V"],"day":1,"start":"17:10","end":"18:50","dates":["2026-10-05","2026-10-12","2026-10-19","2026-10-26","2026-11-09","2026-11-30","2026-12-07","2026-12-14","2026-12-21","2027-01-11","2027-01-18","2027-01-25"],"mode":"online","room":null,"note":null},
+    {"id":"ai-v-ea69e92b","title":"Software Engineering","teacher":"M. Paprzycki","type":"lecture","groups":["AI V"],"day":1,"start":"08:00","end":"11:30","dates":["2026-11-30"],"mode":"online","room":null,"note":null},
+    {"id":"ai-v-221fd1df","title":"Computer Graphics","teacher":"A. Klimek","type":"lecture","groups":["AI V"],"day":1,"start":"19:00","end":"20:55","dates":["2026-10-05","2026-10-12","2026-10-19","2026-10-26","2026-11-09","2026-11-16","2026-12-07","2026-12-14","2026-12-21","2027-01-11","2027-01-18","2027-01-25"],"mode":"online","room":null,"note":null},
+    {"id":"ai-v-0a5f11f7","title":"System and Network Security","teacher":"T. Kisielewicz","type":"lecture","groups":["AI V"],"day":2,"start":"08:00","end":"09:40","dates":["2026-10-06","2026-10-13","2026-10-20","2026-10-27","2026-11-10","2026-11-17","2026-11-24","2026-12-01","2026-12-08","2026-12-15","2027-01-12","2027-01-19","2027-01-26"],"mode":"online","room":null,"note":null},
+    {"id":"ai-v-235747c8","title":"Information Protection in Computer Networks II","teacher":"T. Kisielewicz","type":"lecture","groups":["AI V CYB"],"day":2,"start":"11:30","end":"13:20","dates":["2026-10-13","2026-10-20","2026-10-27","2026-11-10","2026-11-17"],"mode":"online","room":null,"note":null},
+    {"id":"ai-v-fec83042","title":"Electrical Engineering and Electronics","teacher":"T. Kisielewicz","type":"lecture","groups":["AI V"],"day":2,"start":"13:30","end":"15:10","dates":["2026-12-01","2026-12-08","2026-12-15","2027-01-12","2027-01-19","2027-01-26"],"mode":"online","room":null,"note":null},
+    {"id":"ai-v-1589e0e2","title":"Basics of Artificial Intelligence","teacher":"T. Kisielewicz","type":"lecture","groups":["AI V"],"day":2,"start":"15:20","end":"17:05","dates":["2026-10-06","2026-10-13","2026-10-20","2026-10-27","2026-11-10","2026-11-17","2026-12-01","2026-12-08","2026-12-15","2027-01-12","2027-01-19","2027-01-26"],"mode":"online","room":null,"note":null},
+    {"id":"ai-v-fb37ff55","title":"Information Protection in Computer Networks II","teacher":"T. Kisielewicz","type":"lecture","groups":["AI V CYB"],"day":2,"start":"17:10","end":"18:50","dates":["2026-12-01","2026-12-08"],"mode":"online","room":null,"note":null},
+    {"id":"ai-v-41b852f6","title":"Desktop Application Programming I","teacher":"K. Struniawski","type":"lecture","groups":["AI V AP"],"day":2,"start":"17:10","end":"18:50","dates":["2026-10-06","2026-10-13","2026-10-20","2026-10-27","2026-11-10","2026-11-17","2026-11-24","2026-12-01","2026-12-08","2026-12-15","2026-12-22","2027-01-12","2027-01-19","2027-01-26"],"mode":"online","room":null,"note":null},
+    {"id":"ai-v-a452d6a4","title":"Mobile Application Programming II","teacher":"K. Struniawski","type":"lecture","groups":["AI V AP"],"day":2,"start":"19:00","end":"20:40","dates":["2026-10-06","2026-10-13","2026-10-20","2026-10-27","2026-11-10","2026-11-17","2026-11-24","2026-12-01","2026-12-08","2026-12-15","2026-12-22","2027-01-12","2027-01-19","2027-01-26"],"mode":"online","room":null,"note":null},
+    {"id":"ai-v-30e93f3f","title":"Computer Graphics","teacher":"A. Klimek","type":"laboratory","groups":["AI V C"],"day":3,"start":"15:20","end":"17:00","dates":["2026-10-07","2026-10-21","2026-10-28","2026-11-04","2026-11-18"],"mode":"campus","room":"R 32","note":null},
+    {"id":"ai-v-37c969f4","title":"Computer Graphics","teacher":"A. Klimek","type":"laboratory","groups":["AI V A"],"day":3,"start":"17:10","end":"18:50","dates":["2026-10-07","2026-10-21","2026-10-28","2026-11-04","2026-11-18"],"mode":"campus","room":"R 32","note":null},
+    {"id":"ai-v-75ef3f6c","title":"System and Network Security","teacher":"T. Kisielewicz","type":"laboratory","groups":["AI V A"],"day":3,"start":"13:30","end":"15:10","dates":["2026-10-07","2026-10-14","2026-10-21","2026-10-28","2026-11-04","2026-11-18","2026-11-25"],"mode":"campus","room":"R 14 B","note":null},
+    {"id":"ai-v-38783fe6","title":"System and Network Security","teacher":"T. Kisielewicz","type":"laboratory","groups":["AI V B"],"day":3,"start":"15:20","end":"17:00","dates":["2026-10-07","2026-10-14","2026-10-21","2026-10-28","2026-11-04","2026-11-18","2026-11-25"],"mode":"campus","room":"R 41","note":null},
+    {"id":"ai-v-67eb7555","title":"System and Network Security","teacher":"T. Kisielewicz","type":"laboratory","groups":["AI V C"],"day":3,"start":"17:10","end":"18:50","dates":["2026-10-07","2026-10-14","2026-10-21","2026-10-28","2026-11-04","2026-11-18","2026-11-25"],"mode":"campus","room":"R 41","note":null},
+    {"id":"ai-v-1becccb9","title":"Software Engineering","teacher":"K. Struniawski","type":"laboratory","groups":["AI V B"],"day":3,"start":"17:10","end":"18:50","dates":["2026-10-07","2026-10-14","2026-10-21","2026-10-28","2026-11-04","2026-11-18","2026-11-25"],"mode":"campus","room":"R 15","note":null},
+    {"id":"ai-v-13c45ee2","title":"Electrical Engineering and Electronics","teacher":"T. Kisielewicz","type":"exercise","groups":["AI V 02"],"day":3,"start":"09:40","end":"11:10","dates":["2027-01-13"],"mode":"campus","room":"R 23","note":null},
+    {"id":"ai-v-4f903ac1","title":"Electrical Engineering and Electronics","teacher":"T. Kisielewicz","type":"exercise","groups":["AI V 01"],"day":3,"start":"11:20","end":"13:20","dates":["2026-10-14","2026-10-21","2026-10-28","2026-11-04","2026-11-18"],"mode":"campus","room":"R 23","note":null},
+    {"id":"ai-v-2a98cd71","title":"Electrical Engineering and Electronics","teacher":"T. Kisielewicz","type":"exercise","groups":["AI V 02"],"day":3,"start":"11:40","end":"13:20","dates":["2026-12-02","2026-12-09","2026-12-16","2027-01-13","2027-01-20","2027-01-27"],"mode":"campus","room":"R 23","note":null},
+    {"id":"ai-v-8a9201e2","title":"Basics of Artificial Intelligence","teacher":"T. Kisielewicz","type":"exercise","groups":["AI V 01"],"day":3,"start":"13:30","end":"15:10","dates":["2026-12-02","2026-12-09","2026-12-16","2027-01-13","2027-01-20","2027-01-27"],"mode":"campus","room":"R 32","note":null},
+    {"id":"ai-v-f392bffa","title":"Basics of Artificial Intelligence","teacher":"T. Kisielewicz","type":"exercise","groups":["AI V 02"],"day":3,"start":"15:20","end":"17:05","dates":["2026-12-02","2026-12-09","2026-12-16","2027-01-13","2027-01-20","2027-01-27"],"mode":"campus","room":"R 14 B","note":null},
+    {"id":"ai-v-aa1fc2ae","title":"Computer Graphics","teacher":"A. Klimek","type":"laboratory","groups":["AI V B"],"day":3,"start":"17:10","end":"20:40","dates":["2026-12-02"],"mode":"campus","room":"R 14 B","note":null},
+    {"id":"ai-v-1b3d1686","title":"Computer Graphics","teacher":"A. Klimek","type":"laboratory","groups":["AI V C"],"day":3,"start":"17:10","end":"20:40","dates":["2026-12-09"],"mode":"campus","room":"R 14 B","note":null},
+    {"id":"ai-v-2ec58c2e","title":"Computer Graphics","teacher":"A. Klimek","type":"laboratory","groups":["AI V A"],"day":3,"start":"17:10","end":"20:40","dates":["2026-12-16"],"mode":"campus","room":"R 14 B","note":null},
+    {"id":"ai-v-f3622ab9","title":"Basics of Artificial Intelligence","teacher":"T. Kisielewicz","type":"exercise","groups":["AI V 01"],"day":3,"start":"17:10","end":"18:40","dates":["2027-01-20"],"mode":"campus","room":"R 23","note":null},
+    {"id":"ai-v-12d8b1d7","title":"Basics of Artificial Intelligence","teacher":"T. Kisielewicz","type":"exercise","groups":["AI V 02"],"day":3,"start":"18:50","end":"20:20","dates":["2027-01-20"],"mode":"campus","room":"R 23","note":null},
+    {"id":"ai-v-b9ec504b","title":"Electrical Engineering and Electronics","teacher":"T. Kisielewicz","type":"exercise","groups":["AI V 01"],"day":3,"start":"17:10","end":"18:40","dates":["2027-01-13"],"mode":"campus","room":"R 23","note":null},
+    {"id":"ai-v-f9861195","title":"Databases II","teacher":"A. Wocial","type":"laboratory","groups":["AI V B"],"day":4,"start":"08:00","end":"09:40","dates":["2026-11-05"],"mode":"campus","room":"R 41","note":null},
+    {"id":"ai-v-a972a016","title":"Automation and Robotization","teacher":"R. Nowicki","type":"laboratory","groups":["AI V A"],"day":4,"start":"09:50","end":"11:30","dates":["2026-10-08","2026-10-15","2026-10-22","2026-10-29","2026-11-05","2026-11-19"],"mode":"campus","room":"O 22","note":null},
+    {"id":"ai-v-f481b9bd","title":"Databases II","teacher":"A. Wocial","type":"laboratory","groups":["AI V A"],"day":4,"start":"11:40","end":"13:20","dates":["2026-10-08","2026-10-15","2026-10-22","2026-10-29","2026-11-05","2026-11-12","2026-11-19"],"mode":"campus","room":"R 14 B","note":null},
+    {"id":"ai-v-021591c7","title":"Automation and Robotization","teacher":"R. Nowicki","type":"laboratory","groups":["AI V B"],"day":4,"start":"13:30","end":"15:10","dates":["2026-10-08","2026-10-15","2026-10-22","2026-10-29","2026-11-05","2026-11-19"],"mode":"campus","room":"O 22","note":null},
+    {"id":"ai-v-6f5a8826","title":"Automation and Robotization","teacher":"R. Nowicki","type":"laboratory","groups":["AI V C"],"day":4,"start":"11:40","end":"13:20","dates":["2026-10-08","2026-10-15","2026-10-22","2026-10-29","2026-11-05","2026-11-19"],"mode":"campus","room":"O 22","note":null},
+    {"id":"ai-v-8c7d4dbd","title":"Automation and Robotization","teacher":"R. Nowicki","type":"laboratory","groups":["AI V B"],"day":4,"start":"08:15","end":"09:40","dates":["2026-10-29"],"mode":"campus","room":"O 22","note":null},
+    {"id":"ai-v-ee252826","title":"Automation and Robotization","teacher":"R. Nowicki","type":"laboratory","groups":["AI V C"],"day":4,"start":"18:50","end":"20:15","dates":["2026-10-29"],"mode":"campus","room":"O 22","note":null},
+    {"id":"ai-v-dff2b106","title":"Databases II","teacher":"A. Wocial","type":"laboratory","groups":["AI V B"],"day":4,"start":"09:50","end":"11:30","dates":["2026-10-08","2026-10-15","2026-10-29"],"mode":"campus","room":"R 14 B","note":"The official schedule also lists 5.12, 12.12, 19.12, which are not a Thursday. Ask the dean’s office."},
+    {"id":"ai-v-6071f195","title":"Databases II","teacher":"A. Wocial","type":"laboratory","groups":["AI V C"],"day":4,"start":"13:30","end":"15:10","dates":["2026-10-08","2026-10-15","2026-10-22","2026-10-29","2026-11-05","2026-11-12","2026-11-19"],"mode":"campus","room":"R 14 B","note":null},
+    {"id":"ai-v-f4eb00b6","title":"Computer Graphics","teacher":"A. Klimek","type":"laboratory","groups":["AI V B"],"day":4,"start":"15:20","end":"18:40","dates":["2026-10-22","2026-10-29"],"mode":"campus","room":"R 33","note":null},
+    {"id":"ai-v-0ce7f191","title":"Computer Graphics","teacher":"A. Klimek","type":"laboratory","groups":["AI V B"],"day":4,"start":"15:20","end":"17:10","dates":["2026-11-05"],"mode":"campus","room":"R 33","note":null},
+    {"id":"ai-v-b33d770b","title":"Computer Networks II","teacher":"K. Figurski","type":"laboratory","groups":["AI V A"],"day":4,"start":"13:30","end":"15:10","dates":["2026-11-26","2026-12-03","2026-12-10","2026-12-17","2027-01-14","2027-01-21","2027-01-28"],"mode":"campus","room":"O 21","note":null},
+    {"id":"ai-v-d2f6c28f","title":"Electrical Engineering and Electronics","teacher":"T. Kisielewicz","type":"laboratory","groups":["AI V A"],"day":4,"start":"15:20","end":"17:05","dates":["2026-11-26","2026-12-03","2026-12-10","2026-12-17","2027-01-14","2027-01-21","2027-01-28"],"mode":"campus","room":"R 23","note":null},
+    {"id":"ai-v-007754ff","title":"Electrical Engineering and Electronics","teacher":"T. Kisielewicz","type":"laboratory","groups":["AI V B"],"day":4,"start":"17:10","end":"18:50","dates":["2026-11-26","2026-12-03","2026-12-10","2026-12-17","2027-01-14","2027-01-21","2027-01-28"],"mode":"campus","room":"R 23","note":null},
+    {"id":"ai-v-0c1eb2e1","title":"Electrical Engineering and Electronics","teacher":"T. Kisielewicz","type":"laboratory","groups":["AI V C"],"day":4,"start":"11:40","end":"13:20","dates":["2026-11-26","2026-12-03","2026-12-10","2026-12-17","2027-01-14","2027-01-21","2027-01-28"],"mode":"campus","room":"R 41","note":null},
+    {"id":"ai-v-155e1645","title":"Information Protection in Computer Networks II","teacher":"T. Kisielewicz","type":"project","groups":["AI V CYB"],"day":4,"start":"13:30","end":"15:10","dates":["2026-11-26","2026-12-03","2026-12-10","2026-12-17","2027-01-14","2027-01-21","2027-01-28"],"mode":"campus","room":"R 41","note":null},
+    {"id":"ai-v-87bc30d3","title":"Computer Networks II","teacher":"K. Figurski","type":"laboratory","groups":["AI V B"],"day":4,"start":"15:20","end":"17:00","dates":["2026-11-26","2026-12-03","2026-12-10","2026-12-17","2027-01-14","2027-01-21","2027-01-28"],"mode":"campus","room":"O 21","note":null},
+    {"id":"ai-v-b4a487d9","title":"Computer Networks II","teacher":"K. Figurski","type":"laboratory","groups":["AI V C"],"day":4,"start":"17:10","end":"18:50","dates":["2026-11-26","2026-12-03","2026-12-10","2026-12-17","2027-01-14","2027-01-21","2027-01-28"],"mode":"campus","room":"O 21","note":null},
+    {"id":"ai-v-a3aae390","title":"Automation and Robotization","teacher":"R. Nowicki","type":"laboratory","groups":["AI V A"],"day":5,"start":"09:50","end":"11:30","dates":["2026-11-06"],"mode":"campus","room":"O 21","note":null},
+    {"id":"ai-v-d36c4b63","title":"Software Engineering","teacher":"K. Struniawski","type":"laboratory","groups":["AI V A"],"day":5,"start":"09:50","end":"11:30","dates":["2026-10-09","2026-10-16","2026-10-23","2026-10-30","2026-11-06","2026-11-13","2026-11-20"],"mode":"campus","room":"R 14 B","note":null},
+    {"id":"ai-v-b0495408","title":"Databases II","teacher":"A. Wocial","type":"lecture","groups":["AI V"],"day":5,"start":"11:40","end":"13:20","dates":["2026-10-09","2026-10-16","2026-10-23","2026-10-30","2026-11-06","2026-11-13","2026-11-20"],"mode":"campus","room":"R 14 A","note":null},
+    {"id":"ai-v-2ec4fa84","title":"Software Engineering","teacher":"K. Struniawski","type":"laboratory","groups":["AI V C"],"day":5,"start":"15:20","end":"17:00","dates":["2026-10-09","2026-10-16","2026-10-23","2026-10-30","2026-11-06","2026-11-13","2026-11-20"],"mode":"campus","room":"R 15","note":null},
+    {"id":"ai-v-4a0062a3","title":"Internet of Things and Mobile Device Security I","teacher":"T. Kisielewicz","type":"lecture","groups":["AI V CYB"],"day":5,"start":"17:10","end":"18:50","dates":["2026-10-09","2026-10-16","2026-10-23","2026-10-30","2026-11-06","2026-11-13","2026-11-20"],"mode":"campus","room":"R 15","note":null},
+    {"id":"ai-v-440fc391","title":"Internet of Things and Mobile Device Security I","teacher":"T. Kisielewicz","type":"lecture","groups":["AI V CYB"],"day":5,"start":"19:00","end":"20:40","dates":["2026-10-09","2026-10-16","2026-10-23","2026-10-30","2026-11-06","2026-11-13","2026-11-20"],"mode":"campus","room":"R 15","note":null},
+    {"id":"ai-v-0ab43b57","title":"Mobile Application Programming II","teacher":"K. Struniawski","type":"project","groups":["AI V AP D"],"day":5,"start":"09:50","end":"11:30","dates":["2026-11-27","2026-12-04","2026-12-11","2026-12-18","2027-01-15","2027-01-22","2027-01-29"],"mode":"campus","room":"R 41","note":null},
+    {"id":"ai-v-793c62b3","title":"Mobile Application Programming II","teacher":"K. Struniawski","type":"project","groups":["AI V AP E"],"day":5,"start":"11:40","end":"13:20","dates":["2026-11-27","2026-12-04","2026-12-11","2026-12-18","2027-01-15","2027-01-22","2027-01-29"],"mode":"campus","room":"R 41","note":null},
+    {"id":"ai-v-4df0f1b2","title":"Desktop Application Programming I","teacher":"K. Struniawski","type":"laboratory","groups":["AI V AP D"],"day":5,"start":"13:30","end":"15:10","dates":["2026-11-27","2026-12-04","2026-12-11","2026-12-18","2027-01-15","2027-01-22","2027-01-29"],"mode":"campus","room":"R 41","note":null},
+    {"id":"ai-v-6b5fa22e","title":"Desktop Application Programming I","teacher":"K. Struniawski","type":"laboratory","groups":["AI V AP E"],"day":5,"start":"15:20","end":"17:00","dates":["2026-11-27","2026-12-04","2026-12-11","2026-12-18","2027-01-15","2027-01-22","2027-01-29"],"mode":"campus","room":"R 41","note":null},
+    {"id":"ai-v-42c7667b","title":"Internet of Things and Mobile Device Security I","teacher":"T. Kisielewicz","type":"laboratory","groups":["AI V CYB"],"day":5,"start":"17:10","end":"18:50","dates":["2026-11-27","2026-12-04","2026-12-11","2026-12-18","2027-01-15","2027-01-22","2027-01-29"],"mode":"campus","room":"R 15","note":null},
+    {"id":"ai-v-50efcc3c","title":"Basics of Artificial Intelligence","teacher":"T. Kisielewicz","type":"lecture","groups":["AI V"],"day":5,"start":"19:00","end":"20:30","dates":["2026-11-27"],"mode":"campus","room":"R 25","note":null},
+    {"id":"ai-v-7259d015","title":"System and Network Security","teacher":"T. Kisielewicz","type":"lecture","groups":["AI V"],"day":5,"start":"19:00","end":"20:30","dates":["2027-01-29"],"mode":"campus","room":"O 11","note":null},
+    {"id":"ai-v-a3175584","title":"Electrical Engineering and Electronics","teacher":"T. Kisielewicz","type":"lecture","groups":["AI V"],"day":5,"start":"19:00","end":"20:30","dates":["2027-01-15"],"mode":"campus","room":"R 25","note":null},
+    {"id":"ai-v-dcf654f4","title":"Basics of Artificial Intelligence","teacher":"T. Kisielewicz","type":"lecture","groups":["AI V"],"day":5,"start":"19:00","end":"20:30","dates":["2027-01-22"],"mode":"campus","room":"O 11","note":null},
+    {"id":"ai-vi-8fd6e286","title":"Desktop Application Programming II","teacher":"K. Struniawski","type":"project","groups":["AI VI AP"],"day":2,"start":"09:50","end":"11:30","dates":["2026-10-06","2026-10-13","2026-10-20","2026-10-27","2026-11-10","2026-11-17","2026-11-24"],"mode":"online","room":null,"note":null},
+    {"id":"ai-vi-4e8d5298","title":"Robot Programming","teacher":"K. Struniawski","type":"lecture","groups":["AI VI AP"],"day":2,"start":"11:40","end":"13:20","dates":["2026-10-06","2026-10-13","2026-10-20","2026-10-27","2026-11-10","2026-11-17","2026-11-24","2026-12-01","2026-12-08","2026-12-15","2026-12-22","2027-01-12","2027-01-19","2027-01-26"],"mode":"online","room":null,"note":null},
+    {"id":"ai-vi-178ee36e","title":"Desktop Application Programming II","teacher":"K. Struniawski","type":"lecture","groups":["AI VI AP"],"day":2,"start":"13:30","end":"15:10","dates":["2026-10-06","2026-10-13","2026-10-20","2026-10-27","2026-11-10","2026-11-17","2026-11-24","2026-12-01","2026-12-08","2026-12-15","2026-12-22","2027-01-12","2027-01-19","2027-01-26"],"mode":"online","room":null,"note":null},
+    {"id":"ai-vi-d7318e69","title":"Game Programming","teacher":"A. Konopka","type":"lecture","groups":["AI VI AP"],"day":3,"start":"11:40","end":"13:20","dates":["2026-10-07","2026-10-14","2026-10-21","2026-10-28","2026-11-04","2026-11-18","2026-11-25","2026-12-02","2026-12-09","2026-12-16","2026-12-23","2027-01-13","2027-01-20","2027-01-27"],"mode":"campus","room":"R 14 B","note":null},
+    {"id":"ai-vi-b6d10604","title":"Game Programming","teacher":"A. Konopka","type":"laboratory","groups":["AI VI AP"],"day":3,"start":"13:30","end":"15:10","dates":["2026-12-02","2026-12-09","2026-12-16","2026-12-23","2027-01-13","2027-01-20","2027-01-27"],"mode":"campus","room":"R 14 B","note":null},
+    {"id":"ai-vi-a508ffac","title":"Robot Programming","teacher":"K. Struniawski","type":"laboratory","groups":["AI VI AP"],"day":3,"start":"13:30","end":"15:10","dates":["2026-10-07","2026-10-14","2026-10-21","2026-10-28","2026-11-04","2026-11-18","2026-11-25"],"mode":"campus","room":"R 15","note":null},
+    {"id":"ai-vi-ea4d1eb1","title":"Diploma Thesis Seminar I","teacher":"M. Paprzycki","type":"project","groups":["AI VI AP"],"day":5,"start":"13:30","end":"15:10","dates":["2026-10-09","2026-10-16","2026-10-23","2026-11-06","2026-11-27","2026-12-04"],"mode":"campus","room":"R 16","note":null},
+    {"id":"ai-vi-ce2ae256","title":"Diploma Thesis Seminar I","teacher":"M. Paprzycki","type":"project","groups":["AI VI AP"],"day":5,"start":"13:30","end":"15:10","dates":["2026-10-30"],"mode":"online","room":null,"note":null},
+    {"id":"ai-vii-4bb3d7e3","title":"Security Management","teacher":"K. Musiał","type":"lecture","groups":["AI VII CYB"],"day":1,"start":"09:00","end":"12:10","dates":["2026-11-30","2026-12-07","2026-12-14","2026-12-21","2027-01-11","2027-01-18","2027-01-25"],"mode":"online","room":null,"note":null},
+    {"id":"ai-vii-8b66d4ee","title":"Security Management","teacher":"K. Musiał","type":"project","groups":["AI VII CYB"],"day":3,"start":"09:00","end":"10:40","dates":["2026-12-02","2026-12-09","2026-12-16","2026-12-23","2027-01-13","2027-01-20","2027-01-27"],"mode":"online","room":null,"note":null},
+    {"id":"ai-vii-6c8cc6c9","title":"Digital Forensics","teacher":"P. Cymbor","type":"lecture","groups":["AI VII CYB"],"day":3,"start":"16:00","end":"19:10","dates":["2026-11-04","2026-11-18","2026-11-25"],"mode":"online","room":null,"note":null},
+    {"id":"ai-vii-fc594391","title":"Digital Forensics","teacher":"P. Cymbor","type":"lecture","groups":["AI VII CYB"],"day":4,"start":"16:00","end":"20:10","dates":["2026-12-03","2026-12-10","2026-12-17"],"mode":"online","room":null,"note":null},
+    {"id":"ai-vii-e9402fc1","title":"Digital Forensics","teacher":"P. Cymbor","type":"laboratory","groups":["AI VII CYB"],"day":4,"start":"16:00","end":"19:40","dates":["2027-01-14","2027-01-21","2027-01-28"],"mode":"online","room":null,"note":null},
+    {"id":"ai-vii-aeba48b1","title":"Diploma Thesis Seminar II","teacher":"M. Paprzycki","type":"project","groups":["AI VII 01"],"day":5,"start":"15:20","end":"17:00","dates":["2026-10-09","2026-10-16","2026-10-23","2026-11-06","2026-11-27","2026-12-04"],"mode":"campus","room":"R 25","note":null},
+    {"id":"ai-vii-94ceb793","title":"Diploma Thesis Seminar II","teacher":"M. Paprzycki","type":"project","groups":["AI VII 02"],"day":5,"start":"17:10","end":"18:50","dates":["2026-10-09","2026-10-16","2026-10-23","2026-11-06","2026-11-27","2026-12-04"],"mode":"campus","room":"R 25","note":null},
+    {"id":"ai-vii-79db0a52","title":"Diploma Thesis Seminar II","teacher":"M. Paprzycki","type":"project","groups":["AI VII 01"],"day":5,"start":"15:20","end":"17:00","dates":["2026-10-30"],"mode":"online","room":null,"note":null},
+    {"id":"ai-vii-86208400","title":"Diploma Thesis Seminar II","teacher":"M. Paprzycki","type":"project","groups":["AI VII 02"],"day":5,"start":"17:10","end":"18:50","dates":["2026-10-30"],"mode":"online","room":null,"note":null}
   ]
 }

@@ -8,6 +8,6 @@ if (!response.ok) {
   process.exit(1)
 }
 const text = await response.text()
-const { classes, updated } = JSON.parse(text)
+const { classes, term } = JSON.parse(text)
 writeFileSync(new URL('../public/data/timetable.json', import.meta.url), text)
-console.log(`${classes.length} classes, updated ${updated}.`)
+console.log(`${classes.length} classes, ${term.label}.`)
