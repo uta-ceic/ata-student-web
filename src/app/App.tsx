@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Home } from '../features/home/Home'
+import { Schedule } from '../features/schedule/Schedule'
 import { Welcome } from '../features/welcome/Welcome'
 import { Bear } from '../shared/components/Bear'
 import { useNow } from '../shared/useNow'
@@ -44,6 +45,7 @@ export function App() {
       <main className={`screen ${view}`}>
         {data.sample && <p className="sample">Sample timetable, not real classes.</p>}
         {view === 'home' && <Home {...props} />}
+        {view === 'schedule' && <Schedule {...props} />}
       </main>
     </div>
   )

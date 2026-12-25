@@ -4,5 +4,6 @@
 @import '../shared/styles/pieces.css';
 @import '../shared/styles/next.css';
 @import '../shared/styles/class-card.css';
+@import '../features/schedule/schedule.css';
 @import '../shared/styles/forms.css';
 @import '../features/welcome/welcome.css';

@@ -1,0 +1,41 @@
+/* Schedule */
+.strip { display: flex; align-items: center; gap: .25rem; margin-bottom: 1.25rem }
+.strip > button { width: 44px; height: 60px; display: grid; place-items: center; flex: none; border-radius: 12px }
+.days { flex: 1; display: flex; gap: .4rem }
+.days button { flex: 1; display: grid; justify-items: center; background: var(--card); border-radius: 16px; padding: .5rem 0 .55rem; box-shadow: var(--shadow) }
+.days span { font-size: .8125rem; font-weight: 600; color: var(--muted) }
+.days strong { font-size: 1.15rem; line-height: 1.3 }
+.days i { width: 6px; height: 6px; border-radius: 50%; margin-top: .15rem }
+.days i.on { background: var(--blue) }
+.days .today strong { color: var(--orange) }
+.days [aria-pressed='true'] { background: var(--fill) }
+.days [aria-pressed='true'] :is(span, strong) { color: #fff }
+.days [aria-pressed='true'] i.on { background: #fff }
+.empty { text-align: center; padding: 2.5rem 1rem }
+.week { display: none }
+.legend { display: none; align-items: center; margin-top: .875rem }
+.legend i { width: .8rem; height: .8rem; border-radius: 4px; margin: 0 .4rem 0 1rem }
+.legend i:first-child { margin-left: 0 }
+.legend .online { background: var(--blue) }
+.legend .campus { background: var(--green) }
+@media (min-width: 1100px) {
+  .day, .days { display: none }
+  .weekhead { display: flex; align-items: start; gap: .5rem }
+  .weekhead .head { flex: 1 }
+  .strip { margin: 0 }
+  .strip > button { height: 44px; background: var(--card); box-shadow: var(--shadow) }
+  .legend { display: flex }
+  .week { --row: 3.6rem; display: grid; grid-template-columns: 3.5rem repeat(var(--cols), minmax(0, 1fr)); padding: 1rem 1rem 1.25rem }
+  .week h2 { text-align: center; height: 2.25rem; margin: 0; font-weight: 500; color: var(--muted); font-size: 1rem }
+  .week h2 strong { color: var(--ink) }
+  .col.today h2, .col.today h2 strong { color: var(--orange) }
+  .hours { position: relative; margin-top: 2.25rem }
+  .hours span { position: absolute; top: calc(var(--from) * var(--row) - .65rem); font-size: .8125rem; color: var(--muted); font-variant-numeric: tabular-nums }
+  .lane { position: relative; height: calc(var(--hours) * var(--row)); border-inline-start: 1px solid var(--line); background: repeating-linear-gradient(var(--line) 0 1px, transparent 1px var(--row)) }
+  .block { position: absolute; inset-inline: 4px; top: calc(var(--from) * var(--row) + 1px); height: calc(var(--long) * var(--row) - 2px); border-radius: 10px; padding: .45rem .6rem; overflow: hidden; background: light-dark(#e5ebff, #263470); color: light-dark(#1b328f, #d5deff); font-size: .8125rem; line-height: 1.35 }
+  .block.campus { background: light-dark(#ddf5ea, #14443a); color: light-dark(#075238, #bff0dc) }
+  .block h3 { font-size: .875rem; line-height: 1.2; margin-bottom: .15rem }
+  .block p, .block .meta { color: inherit }
+  .off { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; background: var(--soft); opacity: .85 }
+  .nowline { position: absolute; inset-inline: 0; top: calc(var(--from) * var(--row)); height: 2px; background: var(--orange) }
+}
