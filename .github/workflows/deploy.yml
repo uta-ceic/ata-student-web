@@ -15,8 +15,33 @@ concurrency:
   group: deploy
 
 jobs:
-  deploy:
+  # Every three hours: is there a newer timetable than the live one?
+  check:
     runs-on: ubuntu-latest
+    outputs:
+      same: ${{ steps.live.outputs.same }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm run sync-data
+      - id: live
+        name: Compare with the live timetable
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && curl -fsS https://ata-web.studentapp.workers.dev/data/timetable.json | cmp -s - public/data/timetable.json; then
+            echo "The live timetable is up to date."
+            echo "same=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  deploy:
+    needs: check
+    if: needs.check.outputs.same != 'true'
+    runs-on: ubuntu-latest
+    # Shows the deployment and its link on the repository page
+    environment:
+      name: production
+      url: https://ata-web.studentapp.workers.dev
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
     steps:
@@ -27,19 +52,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run sync-data
-      - id: live
-        name: Compare with the live timetable
-        run: |
-          if [ "$GITHUB_EVENT_NAME" = schedule ] && curl -fsS https://ata-web.studentapp.workers.dev/data/timetable.json | cmp -s - public/data/timetable.json; then
-            echo "The live timetable is up to date."
-            echo "same=true" >> "$GITHUB_OUTPUT"
-          fi
-      - if: steps.live.outputs.same != 'true'
-        run: npm test
-      - if: steps.live.outputs.same != 'true'
-        run: npm run build
-      - if: steps.live.outputs.same != 'true'
-        name: Deploy to Cloudflare
+      - run: npm test
+      - run: npm run build
+      - name: Deploy to Cloudflare
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
             echo "::error::Add the CLOUDFLARE_API_TOKEN secret to the uta-ceic organization."
