@@ -1,6 +1,11 @@
 {
   // Deploys to https://ata-web.<your-subdomain>.workers.dev
   "name": "ata-web",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./dist", "not_found_handling": "single-page-application" }
+  "assets": { "directory": "./dist", "not_found_handling": "single-page-application", "run_worker_first": ["/api/*"] },
+  // Student numbers and Zoom links. See "Private data" in the README
+  "kv_namespaces": [{ "binding": "PRIVATE" }],
+  // Twenty lookups a minute from one address: enough for a campus network, too slow to try every number
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "1001", "simple": { "limit": 20, "period": 60 } }]
 }
