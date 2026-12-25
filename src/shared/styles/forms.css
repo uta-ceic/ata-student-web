@@ -1,0 +1,21 @@
+/* Forms */
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem }
+.fields .wide { grid-column: 1 / -1 }
+.fields label { font-weight: 600; font-size: .95rem }
+.fields small { font-weight: 400; color: var(--muted); display: block }
+.fields output { float: right; color: var(--blue) }
+.fields input:not([type='range']), select { width: 100%; min-height: 48px; margin-top: .35rem; padding: 0 .875rem; border: 1px solid transparent; border-radius: 12px; background: var(--soft); font-size: 1rem }
+select option { background: var(--card) }
+input[type='range'] { width: 100%; accent-color: var(--fill); min-height: 32px; margin-top: -.75rem }
+::placeholder { color: var(--muted); opacity: 1 }
+.segments { display: flex; background: var(--soft); border-radius: 14px; padding: 4px; margin-bottom: 1rem }
+.segments button { flex: 1; min-height: 44px; border-radius: 11px; font-weight: 600 }
+.segments [aria-pressed='true'] { background: var(--card); color: var(--blue); box-shadow: 0 1px 5px rgb(20 30 80 / .14) }
+.card .segments { margin: 0 }
+.switch { display: flex; justify-content: space-between; align-items: center; gap: 1rem }
+.switch button { width: 58px; height: 34px; border-radius: 17px; background: light-dark(#b9c1da, #45507a); padding: 3px; flex: none }
+.switch i { display: block; width: 28px; height: 28px; border-radius: 50%; background: #fff; transition: translate .18s }
+.switch [aria-checked='true'] { background: var(--fill) }
+.switch [aria-checked='true'] i { translate: 24px }
+.card .error { color: var(--orange); margin-top: .75rem }
+.feature .primary { margin-top: 1rem }

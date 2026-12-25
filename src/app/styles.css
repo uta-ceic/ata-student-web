@@ -1,0 +1,4 @@
+/* Order matters: shared rules first, then one file per feature */
+@import '../shared/styles/base.css';
+@import '../shared/styles/pieces.css';
+@import '../shared/styles/forms.css';

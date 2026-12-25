@@ -1,0 +1,29 @@
+/* Shared pieces */
+.head { display: flex; justify-content: space-between; align-items: start; gap: 1rem; margin-bottom: 1.5rem }
+.over { color: var(--blue); font-weight: 650; font-size: .95rem; margin-bottom: .2rem }
+.sub { margin-top: .4rem; max-width: 62ch }
+.columns, .stack { display: grid; gap: 1rem; align-content: start }
+@media (min-width: 1100px) { .columns { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 1.25rem; align-items: start } }
+.title { margin-top: .5rem }
+.card { background: var(--card); border-radius: 20px; padding: 1.125rem; box-shadow: var(--shadow); display: block; width: 100%; text-align: start }
+.card > h2 { margin-bottom: .5rem }
+.primary, .quiet, .danger { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 46px; padding: 0 1.25rem; border-radius: 14px; font-weight: 650; background: var(--fill); color: #fff }
+.primary:hover:not(:disabled) { background: var(--deep) }
+.quiet { background: var(--soft); color: var(--ink) }
+.danger { background: #c02626 }
+.pill { background: var(--soft); color: var(--blue); font-weight: 650; min-height: 44px; padding: 0 1.1rem; border-radius: 22px; flex: none }
+.card > .quiet, .buttons { margin-top: .875rem }
+.buttons { display: flex; flex-wrap: wrap; gap: .5rem }
+.line { display: flex; align-items: center; gap: .9rem }
+.line > svg:first-child { width: 1.6rem; height: 1.6rem; color: var(--blue) }
+.line.warn > svg:first-child { color: var(--orange) }
+.line p { font-size: .925rem }
+.line .go { margin-left: auto; color: var(--muted) }
+.item { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .75rem 0; border-top: 1px solid var(--line) }
+.item p > * { display: block }
+.item p strong { color: var(--ink); font-weight: 600 }
+.item span { font-size: .9rem }
+.item > span, .item time { text-align: end; flex: none; max-width: 45% }
+.item time { font-weight: 600; font-size: .9rem }
+.item time span { display: block; font-weight: 400 }
+.item + .note { padding-top: .75rem; border-top: 1px solid var(--line) }
