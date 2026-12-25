@@ -1,0 +1,19 @@
+/* Welcome */
+.welcome { display: grid; min-height: 100dvh }
+.cover { background: linear-gradient(160deg, #4a72f7, #16309f); color: #fff; padding: 3rem 1.5rem 4.5rem; display: grid; align-content: center; gap: .75rem }
+.cover .bear { height: 4.5rem }
+.cover h1 { max-width: 11ch; font-size: clamp(2.2rem, 6vw, 3.75rem) }
+.cover p { max-width: 38ch; font-size: 1.1rem }
+.setup { padding: 0 1.25rem 2rem; margin-top: -2.25rem; display: grid; gap: .875rem; align-content: start }
+.setup form, .narrow form { display: grid; gap: .875rem }
+.setup .quiet { background: var(--card) }
+.setup .note { text-align: center }
+.setup .sample { margin: 0; position: relative }
+.narrow { max-width: 560px }
+.ok { display: flex; gap: .5rem; align-items: center; color: var(--blue); font-weight: 600 }
+@media (min-width: 900px) {
+  .welcome { grid-template-columns: 1fr 1fr }
+  .cover { padding: 4rem clamp(2rem, 6vw, 6rem) }
+  .cover .bear { height: 9rem; margin-bottom: 1rem }
+  .setup { margin: 0; padding: 2rem; align-content: center; justify-self: center; width: min(100%, 560px) }
+}
