@@ -1,0 +1,48 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Picks up changes from ata-timetable
+    - cron: '23 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run sync-data
+      - id: live
+        name: Compare with the live timetable
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && curl -fsS https://ata-web.studentapp.workers.dev/data/timetable.json | cmp -s - public/data/timetable.json; then
+            echo "The live timetable is up to date."
+            echo "same=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.live.outputs.same != 'true'
+        run: npm test
+      - if: steps.live.outputs.same != 'true'
+        run: npm run build
+      - if: steps.live.outputs.same != 'true'
+        name: Deploy to Cloudflare
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::Add the CLOUDFLARE_API_TOKEN secret to the uta-ceic organization."
+            exit 1
+          fi
+          npx wrangler deploy
