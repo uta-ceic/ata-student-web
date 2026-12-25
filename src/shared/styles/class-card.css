@@ -1,0 +1,14 @@
+/* Class card */
+.class { display: grid; grid-template-columns: 4.25rem minmax(0, 1fr); gap: .25rem .75rem }
+.class .when { border-inline-end: 3px solid var(--blue); display: grid; align-content: start; font-variant-numeric: tabular-nums }
+.class.campus .when { border-color: var(--green) }
+.when strong { color: var(--blue); font-size: 1.05rem }
+.campus .when strong { color: var(--green) }
+.when em { font-style: normal; font-weight: 700; color: var(--orange); font-size: .9rem }
+.metas, .tags { display: flex; flex-wrap: wrap; gap: .3rem .9rem; font-size: .925rem; margin-top: .25rem }
+.tags { gap: .4rem; margin-top: .6rem }
+.tag { background: var(--soft); border-radius: 14px; padding: .15rem .65rem; font-size: .8125rem; font-weight: 600; display: inline-flex; gap: .3rem; align-items: center }
+.tag.strong { color: var(--blue) }
+.tag svg { width: .9rem; height: .9rem }
+.class .primary { grid-column: 1 / -1; margin-top: .75rem }
+.class.past { box-shadow: none; background: transparent; border: 1px solid var(--line) }
