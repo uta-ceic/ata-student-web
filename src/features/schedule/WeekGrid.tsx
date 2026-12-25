@@ -3,6 +3,12 @@ import { Place } from '../../shared/components/Place'
 import { breakOn, sameDay, time } from '../../timetable/schedule'
 import type { Session, Timetable } from '../../timetable/types'
 
+/** Classes that overlap share the width of the day */
+function side(s: Session, day: Session[]): CSSProperties {
+  const clash = day.filter((o) => o.start < s.end && s.start < o.end)
+  return { '--lanes': clash.length, '--lane': clash.indexOf(s) } as CSSProperties
+}
+
 export interface Day { date: Date; sessions: Session[] }
 
 /** The whole week on a time grid. Shown on wide screens only, see schedule.css. */
@@ -23,7 +29,7 @@ export function WeekGrid({ data, week, now }: { data: Timetable; week: Day[]; no
           <div className="lane">
             {breakOn(data, date) && <p className="off">{breakOn(data, date)!.name}</p>}
             {sessions.map((s) => (
-              <article key={s.item.id} className={`block ${s.item.mode}`} style={pos(s)}>
+              <article key={s.item.id} className={`block ${s.item.mode}`} style={{ ...pos(s), ...side(s, sessions) }}>
                 <h3>{s.item.title}</h3><p>{time(s.start)}–{time(s.end)}</p><Place data={data} session={s} />
               </article>
             ))}

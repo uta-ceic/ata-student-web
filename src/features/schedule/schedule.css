@@ -32,7 +32,7 @@
   .hours { position: relative; margin-top: 2.25rem }
   .hours span { position: absolute; top: calc(var(--from) * var(--row) - .65rem); font-size: .8125rem; color: var(--muted); font-variant-numeric: tabular-nums }
   .lane { position: relative; height: calc(var(--hours) * var(--row)); border-inline-start: 1px solid var(--line); background: repeating-linear-gradient(var(--line) 0 1px, transparent 1px var(--row)) }
-  .block { position: absolute; inset-inline: 4px; top: calc(var(--from) * var(--row) + 1px); height: calc(var(--long) * var(--row) - 2px); border-radius: 10px; padding: .45rem .6rem; overflow: hidden; background: light-dark(#e5ebff, #263470); color: light-dark(#1b328f, #d5deff); font-size: .8125rem; line-height: 1.35 }
+  .block { position: absolute; left: calc(4px + (100% - 8px) * var(--lane) / var(--lanes)); width: calc((100% - 8px) / var(--lanes) - 2px); top: calc(var(--from) * var(--row) + 1px); height: calc(var(--long) * var(--row) - 2px); border-radius: 10px; padding: .45rem .6rem; overflow: hidden; background: light-dark(#e5ebff, #263470); color: light-dark(#1b328f, #d5deff); font-size: .8125rem; line-height: 1.35 }
   .block.campus { background: light-dark(#ddf5ea, #14443a); color: light-dark(#075238, #bff0dc) }
   .block h3 { font-size: .875rem; line-height: 1.2; margin-bottom: .15rem }
   .block p, .block .meta { color: inherit }
