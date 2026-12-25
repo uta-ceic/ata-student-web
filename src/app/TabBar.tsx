@@ -1,10 +1,11 @@
-import { CalendarDays, House } from 'lucide-react'
+import { CalendarDays, House, TrainFront } from 'lucide-react'
 import { Bear } from '../shared/components/Bear'
 import type { View } from './navigation'
 
 const TABS: { id: View; label: string; Icon: typeof House }[] = [
   { id: 'home', label: 'Home', Icon: House },
   { id: 'schedule', label: 'Schedule', Icon: CalendarDays },
+  { id: 'transport', label: 'Transport', Icon: TrainFront },
 ]
 
 /** A tab bar on phones, a sidebar on wide screens */
