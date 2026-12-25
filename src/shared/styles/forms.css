@@ -19,3 +19,6 @@ input[type='range'] { width: 100%; accent-color: var(--fill); min-height: 32px; 
 .switch [aria-checked='true'] i { translate: 24px }
 .card .error { color: var(--orange); margin-top: .75rem }
 .feature .primary { margin-top: 1rem }
+.fields .error { margin: 0; font-size: .925rem }
+.fields .error:empty { display: none }
+[aria-invalid='true'] { outline: 2px solid var(--orange) }

@@ -10,7 +10,8 @@ interface Saved { profile: Profile | null; settings: Settings }
 function load(): Saved {
   try {
     const raw = JSON.parse(localStorage.getItem(KEY) ?? '{}')
-    return { profile: raw.profile ?? null, settings: { ...DEFAULTS, ...raw.settings } }
+    // Profiles from before the real timetable have no groups and start again
+    return { profile: Array.isArray(raw.profile?.groups) ? raw.profile : null, settings: { ...DEFAULTS, ...raw.settings } }
   } catch {
     return { profile: null, settings: DEFAULTS }
   }
